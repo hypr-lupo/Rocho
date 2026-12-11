@@ -773,3 +773,7 @@ footer.site-foot {
 .ctx__sec { border-top: 1px solid var(--rule); padding: 6px 0; }
 .ctx__sec > summary { cursor: pointer; font-weight: 600; font-size: var(--fs-s); color: var(--ink); padding: 2px 0; }
 .ctx__sec p { font-size: var(--fs-s); color: var(--ink-2); margin: 6px 0; }
+
+footer.site-foot .firma {
+  margin-top: 6px;
+}
