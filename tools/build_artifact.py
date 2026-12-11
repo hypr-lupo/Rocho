@@ -28,8 +28,11 @@ def main():
     html = leer("index.html")
     cuerpo = re.search(r"<!--CUERPO-->(.*)<!--/CUERPO-->", html, re.S).group(1)
     fuentes = re.search(r'<link rel="stylesheet" href="(https://fonts\.googleapis\.com[^"]+)">', html).group(1)
+    busqueda = re.search(r'<meta name="claude:search"[^>]*>', html).group(0)
     salida = (
+        "<!DOCTYPE html>\n"
         "<title>Atlas Criminal de América Latina</title>\n"
+        + busqueda + "\n"
         '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
         f'<link rel="stylesheet" href="{fuentes}">\n'
