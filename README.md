@@ -2,7 +2,7 @@
 
 Este atlas es un sitio web interactivo y estático (no necesita un servidor). Muestra las principales organizaciones criminales vigentes en América Latina y el Caribe. Para cada organización, muestra su presencia territorial (país y zonas clave), los delitos que comete en cada territorio y sus vínculos dentro y fuera de la región. Cada afirmación cita sus fuentes.
 
-La fecha de corte de los datos es el 5 de octubre de 2026. El atlas describe la situación a esa fecha y no incluye una línea de tiempo. El registro nacional de Chile agrega datos del Informe de Crimen Organizado en Chile 2026 (Fiscalía de Chile, 17 de noviembre de 2026).
+La fecha de corte de los datos es el 11 de diciembre de 2026. El atlas describe la situación a esa fecha y no incluye una línea de tiempo. La actualización del 11 de diciembre agregó los hechos principales ocurridos desde el 5 de octubre de 2026, la fecha de corte anterior. Esa actualización no repitió la verificación adversarial completa. Los textos que dicen «al 5 de octubre de 2026» describen hechos verificados a esa fecha. El registro nacional de Chile agrega datos del Informe de Crimen Organizado en Chile 2026 (Fiscalía de Chile, 17 de noviembre de 2026).
 
 ## Vistas
 
@@ -14,7 +14,7 @@ La fecha de corte de los datos es el 5 de octubre de 2026. El atlas describe la 
 | Organizaciones | Muestra una ficha por organización. Cada ficha tiene resumen, situación actual, liderazgo presunto, designaciones oficiales, presencia, vínculos, controversias y fuentes numeradas. |
 | Método y fuentes | Muestra los criterios, las definiciones, los límites y la bibliografía completa. |
 
-Los filtros de familia de organización, de delito y de organización se aplican a todas las vistas. El filtro «Registro nacional» incluye o excluye las fichas preliminares del registro nacional de Chile.
+Los filtros de familia de organización, de delito y de organización se aplican a todas las vistas. El filtro «Registro nacional» incluye o excluye las fichas del registro nacional de Chile.
 
 ## Registro nacional de Chile
 
@@ -24,9 +24,9 @@ El Informe de Crimen Organizado en Chile 2026 de la Fiscalía de Chile lista 15 
 
 2. Los Chone Killers tienen ahora una ficha propia, con fuentes de Ecuador y EE. UU.
 
-3. Las otras 11 organizaciones tienen fichas preliminares, marcadas con `"registro_nacional": "CHL"`. Esas fichas se basan solo en el informe. El atlas no investigó aún su actividad en el país de origen.
+3. Las otras 11 organizaciones tienen fichas del registro nacional, marcadas con `"registro_nacional": "CHL"`. Esas fichas parten del informe. En diciembre de 2026, el atlas las completó con fuentes del país de origen y prensa chilena. Para Los Loyalty y Confederación no encontró fuentes abiertas fuera del informe.
 
-Las fichas preliminares pueden sobrerrepresentar a Chile en el mapa y en la matriz. Para comparar países, desmarque el filtro «Registro nacional».
+Las fichas del registro nacional pueden sobrerrepresentar a Chile en el mapa y en la matriz. Para comparar países, desmarque el filtro «Registro nacional».
 
 Al abrir Chile en el mapa o en la matriz, el panel «Contexto nacional» resume las cifras, las rutas y los escenarios del informe. El campo `modelo_chile` registra el modelo de organización que asigna la Fiscalía: control territorial, infraestructura, renta predatoria o plataforma.
 

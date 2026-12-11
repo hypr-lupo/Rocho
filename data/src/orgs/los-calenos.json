@@ -7,7 +7,7 @@
   "pais_origen": "COL",
   "fundacion": "",
   "resumen": "Los Caleños son una organización criminal originaria de Cali (Colombia). La Fiscalía de Chile la incluye entre las 15 organizaciones criminales transnacionales con presencia acreditada en el país. Esa lista figura en su Informe de Crimen Organizado en Chile 2026.\n\nLa Fiscalía de Chile la acerca al modelo de infraestructura. En ese modelo, la organización aporta capacidad productiva y logística a cadenas de tráfico, sin buscar control de barrios.",
-  "situacion_actual": "La organización ya figuraba en la lista del informe de 2025. El informe de 2026 no describe causas específicas contra sus integrantes en Chile.",
+  "situacion_actual": "En abril de 2025, la Fiscalía de Arica y la Policía de Investigaciones (PDI) desarticularon una estructura con base en Cali. La investigación se llamó «Operación Caleño». Los operativos se hicieron en Arica, Iquique y Santiago. La policía incautó unos 296 kilos de marihuana.\n\nEn abril de 2026, el Tribunal de Juicio Oral de Arica condenó a nueve acusados por tráfico de drogas. Uno de ellos fue condenado también por tráfico de armas.",
   "estructura": "",
   "lideres": [],
   "designaciones": [],
@@ -24,9 +24,10 @@
         "Valle del Cauca: Cali"
       ],
       "delitos": [],
-      "nota": "El informe de la Fiscalía de Chile indica este origen. El atlas no investigó aún la actividad actual de la organización en este país.",
+      "nota": "El informe de la Fiscalía de Chile indica este origen. La prensa chilena sitúa en Cali la base de la estructura de la «Operación Caleño». El atlas no encontró fuentes sobre la actividad actual de la organización en Colombia.",
       "fuente_ids": [
-        "s1"
+        "s1",
+        "s2"
       ],
       "confianza": "media"
     },
@@ -39,19 +40,22 @@
         "Región de Antofagasta"
       ],
       "delitos": [
-        "drogas_sd",
         "armas",
-        "lavado"
+        "drogas_sd",
+        "lavado",
+        "otras_drogas"
       ],
-      "nota": "Según la Fiscalía de Chile, la organización comete en Chile tráfico de drogas, tráfico de armas y lavado de activos. Su presencia se concentra en las tres regiones del extremo norte. El informe no indica qué drogas trafica.",
+      "nota": "Según la Fiscalía de Chile, la organización comete en Chile tráfico de drogas, tráfico de armas y lavado de activos. Su presencia se concentra en las tres regiones del extremo norte. El informe no indica qué drogas trafica.\n\nSegún la prensa, la estructura de la «Operación Caleño» ingresaba marihuana por pasos no habilitados de Tarapacá. Usaba una empresa de fachada en Iquique y llevaba la droga a la Región Metropolitana.",
       "fuente_ids": [
-        "s1"
+        "s1",
+        "s2",
+        "s3"
       ],
       "confianza": "alta"
     }
   ],
   "vinculos": [],
-  "notas_controversia": "Esta ficha es preliminar. Se basa solo en el Informe de Crimen Organizado en Chile 2026 de la Fiscalía de Chile. El atlas no investigó aún la presencia y las actividades de la organización en su país de origen.\n\nLa Fiscalía advierte que no todas las organizaciones de su lista tienen el mismo nivel de presencia en Chile. La lista considera las investigaciones formalizadas hasta 2025 (la formalización es el acto en que el fiscal comunica cargos ante un juez).",
+  "notas_controversia": "El atlas supone que la estructura de la «Operación Caleño» corresponde a Los Caleños de la lista de la Fiscalía. Las fuentes usan nombres parecidos, pero no confirman esa equivalencia.\n\nSegún la prensa, la Fiscalía vinculó la estructura con el Cártel de Cali, Los Tiguerones, el Cártel del Golfo y los Espartanos. El atlas no encontró fuentes que describan esos vínculos. Por eso no los registra.\n\nLa Fiscalía advierte que no todas las organizaciones de su lista tienen el mismo nivel de presencia en Chile. La lista considera las investigaciones formalizadas hasta 2025 (la formalización es el acto en que el fiscal comunica cargos ante un juez).",
   "confianza_general": "media",
   "registro_nacional": "CHL",
   "modelo_chile": "infraestructura",
@@ -63,6 +67,24 @@
       "fecha": "2026-11-17",
       "url": "https://www.fiscaliadechile.cl/sites/default/files/2026-11/Informe_crimen_organizado_2026_vf_17_11_final.pdf",
       "categoria": "oficial",
+      "verificada": true
+    },
+    {
+      "id": "s2",
+      "titulo": "Operación Caleño: desarticulan banda criminal dedicada al tráfico e incautan casi 300 kilos de droga",
+      "editor": "BioBioChile",
+      "fecha": "2025-04-09",
+      "url": "https://www.biobiochile.cl/noticias/nacional/region-de-arica-y-parinacota/2025/04/09/operacion-caleno-desarticulan-banda-criminal-dedicada-al-trafico-e-incautan-casi-300-kilos-de-droga.shtml",
+      "categoria": "prensa",
+      "verificada": true
+    },
+    {
+      "id": "s3",
+      "titulo": "«Los Caleños»: investigación de Fiscalía y PDI Arica permitió condenar a 9 acusados por la internación a Chile de 296 kilos de droga",
+      "editor": "G5 Noticias",
+      "fecha": "2026-04-22",
+      "url": "https://g5noticias.cl/2026/04/22/los-calenos-investigacion-de-fiscalia-y-pdi-arica-permitio-condenar-a-9-acusados-por-la-internacion-a-chile-de-296-kilos-de-droga/",
+      "categoria": "prensa",
       "verificada": true
     }
   ]

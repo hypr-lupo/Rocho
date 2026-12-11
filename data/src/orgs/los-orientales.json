@@ -5,11 +5,30 @@
   "alias": [],
   "tipo": "banda",
   "pais_origen": "VEN",
-  "fundacion": "",
-  "resumen": "Los Orientales son una organización criminal de origen venezolano. La integran sobre todo ciudadanos venezolanos. La Fiscalía de Chile la incluye entre las 15 organizaciones criminales transnacionales con presencia acreditada en el país. Esa lista figura en su Informe de Crimen Organizado en Chile 2026.\n\nLa Fiscalía de Chile la acerca al modelo de control territorial. En ese modelo, la organización combina la extorsión, el secuestro o el sicariato con mercados ilícitos.",
+  "fundacion": "2011",
+  "resumen": "Los Orientales son una organización criminal de origen venezolano. Según Meganoticias, un grupo de presos la formó hacia 2011 en la cárcel de Puente Ayala, en el estado de Anzoátegui. La integran sobre todo ciudadanos venezolanos.\n\nLa Fiscalía de Chile la incluye entre las 15 organizaciones criminales transnacionales con presencia acreditada en el país. La acerca al modelo de control territorial.",
   "situacion_actual": "La organización ya figuraba en la lista del informe de 2025. En 2025, la Fiscalía obtuvo la primera condena contra un integrante de la organización.\n\nSegún la sentencia, el condenado trasladaba a las adolescentes desde el lugar donde las mantenían cautivas hasta el lugar de explotación sexual. También recibía los pagos de los clientes en cuentas de testaferros (personas que prestan su nombre). El tribunal lo vinculó con el homicidio de un integrante del Tren de Aragua, cometido el 30 de junio de 2022 en Puente Alto.",
   "estructura": "La Fiscalía destaca dos rasgos. El primero es su rivalidad con el Tren de Aragua. El segundo es la captación y explotación sexual de víctimas menores de edad, en su mayoría compatriotas.",
-  "lideres": [],
+  "lideres": [
+    {
+      "nombre": "Gabriel José Rondón Díaz",
+      "alias": "El Faguax",
+      "rol": "Líder o sublíder de la organización en Chile",
+      "estado": "Chile lo busca por trata de personas, homicidios y secuestros. Pidió asilo en EE. UU. en mayo de 2024 y, según Meganoticias, fue deportado a Venezuela. La Corte de Apelaciones de Santiago acogió su extradición el 22 de noviembre de 2024.",
+      "fuente_ids": [
+        "s2"
+      ]
+    },
+    {
+      "nombre": "Yuber Padilla",
+      "alias": "",
+      "rol": "Número dos de la organización, según la Policía de Investigaciones (PDI)",
+      "estado": "Está detenido en Chile. El Servicio de Control de Inmigración y Aduanas de EE. UU. (ICE, por su sigla en inglés) lo detuvo. EE. UU. lo extraditó a Chile en enero de 2026.",
+      "fuente_ids": [
+        "s3"
+      ]
+    }
+  ],
   "designaciones": [],
   "delitos": [
     "secuestro",
@@ -21,11 +40,14 @@
     {
       "pais": "VEN",
       "nivel": "base",
-      "zonas": [],
+      "zonas": [
+        "Anzoátegui (cárcel de Puente Ayala)"
+      ],
       "delitos": [],
-      "nota": "El informe de la Fiscalía de Chile indica este origen. El atlas no investigó aún la actividad actual de la organización en este país.",
+      "nota": "Según Meganoticias, la organización nació hacia 2011 en la cárcel de Puente Ayala. El atlas no encontró fuentes sobre su actividad actual en Venezuela.",
       "fuente_ids": [
-        "s1"
+        "s1",
+        "s2"
       ],
       "confianza": "media"
     },
@@ -42,9 +64,11 @@
         "migrantes",
         "trata"
       ],
-      "nota": "Según la Fiscalía de Chile, la organización comete en Chile secuestros, extorsión, tráfico de migrantes y trata de personas.\n\nEl 2 de abril de 2025, el 4.º Tribunal de Juicio Oral en lo Penal de Santiago condenó a uno de sus integrantes. Los delitos fueron trata de personas con fines de explotación sexual y tráfico de migrantes. El tribunal acreditó que el condenado captaba adolescentes en Venezuela con promesas de trabajo. La organización las ingresaba a Chile por pasos no habilitados del sector Tacna-Arica, para eludir el Complejo Fronterizo Chacalluta.",
+      "nota": "Según la Fiscalía de Chile, la organización comete en Chile secuestros, extorsión, tráfico de migrantes y trata de personas.\n\nEl 2 de abril de 2025, el 4.º Tribunal de Juicio Oral en lo Penal de Santiago condenó a uno de sus integrantes. Los delitos fueron trata de personas con fines de explotación sexual y tráfico de migrantes. El tribunal acreditó que el condenado captaba adolescentes en Venezuela con promesas de trabajo. La organización las ingresaba a Chile por pasos no habilitados del sector Tacna-Arica, para eludir el Complejo Fronterizo Chacalluta.\n\nSegún la PDI, la organización explotaba sexualmente a mujeres y adolescentes en Santiago Centro y Estación Central. En abril de 2023, la policía detuvo a siete integrantes en el Portal Fernández Concha.",
       "fuente_ids": [
-        "s1"
+        "s1",
+        "s3",
+        "s4"
       ],
       "confianza": "alta"
     }
@@ -61,7 +85,7 @@
       "confianza": "media"
     }
   ],
-  "notas_controversia": "Esta ficha es preliminar. Se basa solo en el Informe de Crimen Organizado en Chile 2026 de la Fiscalía de Chile. El atlas no investigó aún la presencia y las actividades de la organización en su país de origen.\n\nLa Fiscalía advierte que no todas las organizaciones de su lista tienen el mismo nivel de presencia en Chile. La lista considera las investigaciones formalizadas hasta 2025 (la formalización es el acto en que el fiscal comunica cargos ante un juez).",
+  "notas_controversia": "La ficha combina el informe de la Fiscalía de Chile con prensa chilena. El atlas no encontró fuentes de investigación especializada sobre la organización en Venezuela.\n\nLa Fiscalía advierte que no todas las organizaciones de su lista tienen el mismo nivel de presencia en Chile. La lista considera las investigaciones formalizadas hasta 2025 (la formalización es el acto en que el fiscal comunica cargos ante un juez).",
   "confianza_general": "media",
   "registro_nacional": "CHL",
   "modelo_chile": "control",
@@ -73,6 +97,33 @@
       "fecha": "2026-11-17",
       "url": "https://www.fiscaliadechile.cl/sites/default/files/2026-11/Informe_crimen_organizado_2026_vf_17_11_final.pdf",
       "categoria": "oficial",
+      "verificada": true
+    },
+    {
+      "id": "s2",
+      "titulo": "No solo el «Bobby»: Fiscalía busca extraditar a líder de Los Orientales que pidió asilo político en Estados Unidos",
+      "editor": "Meganoticias",
+      "fecha": "2024-12-10",
+      "url": "https://www.meganoticias.cl/nacional/469233-fiscalia-busca-extraditar-lider-los-orientales-pidio-asilo-politico-estados-unidos.html",
+      "categoria": "prensa",
+      "verificada": true
+    },
+    {
+      "id": "s3",
+      "titulo": "Extraditan a sublíder de Los Orientales, banda de trata de personas con fines sexuales, detenido por ICE en Estados Unidos",
+      "editor": "Meganoticias",
+      "fecha": "2026-01-24",
+      "url": "https://www.meganoticias.cl/nacional/513013-extraditan-sublider-los-orientales-banda-trata-de-personas-fines-sexuales-detenido-ice-estados-unidos-24-01-2026.html",
+      "categoria": "prensa",
+      "verificada": true
+    },
+    {
+      "id": "s4",
+      "titulo": "No solo el Tren de Aragua: las otras bandas criminales venezolanas detectadas en Chile por la Fiscalía",
+      "editor": "Ex-Ante",
+      "fecha": "2024-12-24",
+      "url": "https://www.ex-ante.cl/nacional/no-solo-el-tren-de-aragua-las-otras-bandas-criminales-venezolanas-detectadas-en-chile-por-la-fiscalia/",
+      "categoria": "prensa",
       "verificada": true
     }
   ]

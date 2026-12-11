@@ -5,29 +5,45 @@
   "alias": [],
   "tipo": "red",
   "pais_origen": "USA",
-  "fundacion": "",
-  "resumen": "Los Trinitarios son una organización criminal. La Fiscalía de Chile indica como su origen la República Dominicana y Nueva York (Estados Unidos). La Fiscalía de Chile la incluye entre las 15 organizaciones criminales transnacionales con presencia acreditada en el país. Esa lista figura en su Informe de Crimen Organizado en Chile 2026.\n\nLa Fiscalía de Chile la acerca al modelo de infraestructura. En ese modelo, la organización aporta capacidad productiva y logística a cadenas de tráfico, sin buscar control de barrios.",
-  "situacion_actual": "La organización ya figuraba en la lista del informe de 2025. El informe de 2026 no describe causas específicas contra sus integrantes en Chile.",
+  "fundacion": "1992",
+  "resumen": "Los Trinitarios son una pandilla fundada en 1992 en la cárcel de Rikers Island (Nueva York). Sus fundadores la crearon para proteger a presos de origen dominicano frente a otras pandillas. Según la fiscalía federal, su líder dirigía la organización desde prisión por medio de un Comité Central.\n\nLa Fiscalía de Chile la incluye entre las 15 organizaciones criminales transnacionales con presencia acreditada en el país. La acerca al modelo de infraestructura.",
+  "situacion_actual": "En abril de 2024, la Policía de Investigaciones (PDI) hizo un operativo en Cerrillos y otras 16 comunas de la Región Metropolitana. Participaron más de 1.000 detectives. La Fiscalía formalizó a 43 imputados por tráfico de drogas, lavado de activos, homicidio y porte ilegal de armas, entre otros delitos.\n\nSegún 24 Horas, la policía detuvo a un líder en el aeropuerto de Santiago, a su llegada desde República Dominicana. Otros dos líderes estaban en EE. UU. El atlas no encontró información sobre el resultado judicial de la causa.",
   "estructura": "",
-  "lideres": [],
+  "lideres": [
+    {
+      "nombre": "Leonides Sierra",
+      "alias": "Junito",
+      "rol": "Cofundador y exlíder nacional",
+      "estado": "Está condenado. En julio de 2014, un tribunal federal de Manhattan lo condenó a 19 años de prisión por asociación ilícita (racketeering). La pena se suma a una condena estatal por un homicidio de 1989.",
+      "fuente_ids": [
+        "s2"
+      ]
+    }
+  ],
   "designaciones": [],
   "delitos": [
+    "armas",
     "drogas_sd",
-    "lavado"
+    "lavado",
+    "sicariato"
   ],
   "presencia": [
     {
       "pais": "USA",
       "nivel": "base",
       "zonas": [
-        "Nueva York"
+        "Nueva York: Bronx y Manhattan"
       ],
-      "delitos": [],
-      "nota": "El informe de la Fiscalía de Chile indica este origen. El atlas no investigó aún la actividad actual de la organización en este país.",
+      "delitos": [
+        "drogas_sd",
+        "sicariato"
+      ],
+      "nota": "Según la fiscalía federal, integrantes de la pandilla en el Bronx y Manhattan cometieron homicidios y tiroteos. Desde 2009, las autoridades acusaron a por lo menos 147 integrantes y asociados.",
       "fuente_ids": [
-        "s1"
+        "s1",
+        "s2"
       ],
-      "confianza": "media"
+      "confianza": "alta"
     },
     {
       "pais": "DOM",
@@ -44,21 +60,25 @@
       "pais": "CHL",
       "nivel": "operativa",
       "zonas": [
-        "Región Metropolitana"
+        "Región Metropolitana (Cerrillos: campamento Nuevo Amanecer, y otras 16 comunas)"
       ],
       "delitos": [
+        "armas",
         "drogas_sd",
-        "lavado"
+        "lavado",
+        "sicariato"
       ],
-      "nota": "Según la Fiscalía de Chile, la organización comete en Chile tráfico de drogas y lavado de activos. El informe no indica qué drogas trafica.",
+      "nota": "Según la Fiscalía de Chile, la organización comete en Chile tráfico de drogas y lavado de activos. El informe no indica qué drogas trafica.\n\nSegún la prensa, la causa de 2024 incluye también homicidio y porte ilegal de armas. Los integrantes en Chile son sobre todo dominicanos.",
       "fuente_ids": [
-        "s1"
+        "s1",
+        "s3",
+        "s4"
       ],
       "confianza": "alta"
     }
   ],
   "vinculos": [],
-  "notas_controversia": "Esta ficha es preliminar. Se basa solo en el Informe de Crimen Organizado en Chile 2026 de la Fiscalía de Chile. El atlas no investigó aún la presencia y las actividades de la organización en su país de origen.\n\nLa Fiscalía advierte que no todas las organizaciones de su lista tienen el mismo nivel de presencia en Chile. La lista considera las investigaciones formalizadas hasta 2025 (la formalización es el acto en que el fiscal comunica cargos ante un juez).",
+  "notas_controversia": "Según CNN Chile, un líder de la pandilla declaró en EE. UU. que recibía cocaína del Cártel de Sinaloa. El atlas no encontró una segunda fuente. Por eso no registra ese vínculo.\n\nLa prensa chilena afirma que la pandilla se extendió a España, Reino Unido y República Dominicana. El atlas no investigó esa presencia.\n\nLa Fiscalía advierte que no todas las organizaciones de su lista tienen el mismo nivel de presencia en Chile. La lista considera las investigaciones formalizadas hasta 2025 (la formalización es el acto en que el fiscal comunica cargos ante un juez).",
   "confianza_general": "media",
   "registro_nacional": "CHL",
   "modelo_chile": "infraestructura",
@@ -70,6 +90,33 @@
       "fecha": "2026-11-17",
       "url": "https://www.fiscaliadechile.cl/sites/default/files/2026-11/Informe_crimen_organizado_2026_vf_17_11_final.pdf",
       "categoria": "oficial",
+      "verificada": true
+    },
+    {
+      "id": "s2",
+      "titulo": "National Leader Of Trinitarios Gang Sentenced In Manhattan Federal Court To 19 Years In Prison",
+      "editor": "Fiscalía Federal del Distrito Sur de Nueva York (Departamento de Justicia de EE. UU.)",
+      "fecha": "2014-07-25",
+      "url": "https://www.justice.gov/usao-sdny/pr/national-leader-trinitarios-gang-sentenced-manhattan-federal-court-19-years-prison",
+      "categoria": "oficial",
+      "verificada": true
+    },
+    {
+      "id": "s3",
+      "titulo": "¿Quiénes son Los Trinitarios?",
+      "editor": "CNN Chile",
+      "fecha": "2024-04-05",
+      "url": "https://www.cnnchile.com/pais/quienes-son-los-trinitarios/",
+      "categoria": "prensa",
+      "verificada": true
+    },
+    {
+      "id": "s4",
+      "titulo": "Desde magia negra hasta criptomonedas: así actuaban Los Trinitarios en Chile",
+      "editor": "24 Horas (TVN)",
+      "fecha": "2024-04-08",
+      "url": "https://www.24horas.cl/actualidad/nacional/desde-magia-negra-hasta-criptomonedas-asi-actuaban-trinitarios-chile",
+      "categoria": "prensa",
       "verificada": true
     }
   ]

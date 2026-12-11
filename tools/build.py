@@ -25,7 +25,7 @@ for _i, _a in enumerate(sys.argv):
         SRC = pathlib.Path(sys.argv[_i + 1]).resolve()
     if _a == "--out":
         SALIDA = pathlib.Path(sys.argv[_i + 1]).resolve()
-CORTE = "2026-10-05"
+CORTE = "2026-12-11"
 
 REGIONES = [
     ("mca", "México y Centroamérica", True,

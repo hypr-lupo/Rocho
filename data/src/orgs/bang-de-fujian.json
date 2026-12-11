@@ -6,16 +6,48 @@
   "tipo": "red",
   "pais_origen": "CHN",
   "fundacion": "",
-  "resumen": "Bang de Fujian es una organización criminal originaria de la provincia china de Fujian. La Fiscalía de Chile la incluye entre las 15 organizaciones criminales transnacionales con presencia acreditada en el país. Esa lista figura en su Informe de Crimen Organizado en Chile 2026.\n\nLa Fiscalía de Chile la acerca al modelo de infraestructura. En ese modelo, la organización aporta capacidad productiva y logística a cadenas de tráfico, sin buscar control de barrios.",
-  "situacion_actual": "La organización ya figuraba en la lista del informe de 2025. El informe de 2026 no describe causas específicas contra sus integrantes en Chile.\n\nLa Fiscalía la compara con otras dos estructuras de integrantes chinos. El Clan Chen lava dinero de fraudes cometidos en el extranjero. Una organización del barrio Meiggs (Santiago) usaba la violencia y la corrupción. Según la Fiscalía, una misma procedencia nacional da lugar a lógicas criminales distintas.",
+  "resumen": "Bang de Fujian es una organización criminal originaria de la provincia china de Fujian. «Bang» significa clan o facción. Según un informe de la Universidad Andrés Bello, la organización es jerárquica y tiene vínculos de origen con las tríadas del sur de China.\n\nEn Chile cultivaba marihuana en galpones cerrados, con trabajo forzoso de migrantes chinos. También traficaba migrantes y explotaba sexualmente a mujeres en locales de entretenimiento. Usaba karaokes, casinos y centros comerciales como fachada.\n\nLa Fiscalía de Chile la incluye entre las 15 organizaciones criminales transnacionales con presencia acreditada en el país. La acerca al modelo de infraestructura.",
+  "situacion_actual": "La organización ya figuraba en la lista del informe de 2025. El informe de 2026 no describe causas específicas contra sus integrantes en Chile.\n\nLa Fiscalía la compara con otras dos estructuras de integrantes chinos. El Clan Chen lava dinero de fraudes cometidos en el extranjero. Una organización del barrio Meiggs (Santiago) usaba la violencia y la corrupción. Según la Fiscalía, una misma procedencia nacional da lugar a lógicas criminales distintas.\n\nLa policía allanó plantaciones de la organización entre 2020 y 2024 en San Antonio, San Miguel, Macul, Colina y O'Higgins. En noviembre de 2024, un tribunal absolvió por asociación ilícita a los acusados del caso Macul y San Miguel, pero mantuvo los cargos por tráfico. En diciembre de 2024, otro tribunal condenó a acusados a penas de hasta 10 años por tráfico de drogas.",
   "estructura": "",
-  "lideres": [],
+  "lideres": [
+    {
+      "nombre": "Ling Cheng",
+      "alias": "",
+      "rol": "Presunto líder en Chile",
+      "estado": "Salió de Chile después del allanamiento de Leyda (San Antonio), en septiembre de 2020. Las fuentes no informan una condena.",
+      "fuente_ids": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "nombre": "Caixin Yu",
+      "alias": "",
+      "rol": "Presunto financista principal. Presidía la Cámara de Comercio China en Temuco",
+      "estado": "Lo detuvieron en Las Condes el 26 de abril de 2023. Llegó a un acuerdo con la Fiscalía y recibió una condena por tráfico de drogas.",
+      "fuente_ids": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "nombre": "Xiaotong Wu",
+      "alias": "",
+      "rol": "Presunto enlace internacional",
+      "estado": "Huyó a Perú. En noviembre de 2024, la justicia chilena autorizó pedir su extradición desde Perú, según el informe de la Universidad Andrés Bello.",
+      "fuente_ids": [
+        "s2"
+      ]
+    }
+  ],
   "designaciones": [],
   "delitos": [
     "drogas_sd",
-    "otras_drogas",
+    "lavado",
     "migrantes",
-    "lavado"
+    "otras_drogas",
+    "sinteticas",
+    "trata"
   ],
   "presencia": [
     {
@@ -25,9 +57,10 @@
         "Fujian"
       ],
       "delitos": [],
-      "nota": "El informe de la Fiscalía de Chile indica este origen. El atlas no investigó aún la actividad actual de la organización en este país.",
+      "nota": "El informe de la Fiscalía de Chile y el informe de la Universidad Andrés Bello indican este origen. El atlas no encontró fuentes sobre la actividad actual de la organización en China.",
       "fuente_ids": [
-        "s1"
+        "s1",
+        "s2"
       ],
       "confianza": "media"
     },
@@ -36,23 +69,61 @@
       "nivel": "operativa",
       "zonas": [
         "Región Metropolitana",
-        "Región de O'Higgins"
+        "Región de O'Higgins (Quinta de Tilcoco, Malloa)",
+        "Región de Valparaíso (San Antonio)",
+        "Región de La Araucanía (Temuco)"
       ],
       "delitos": [
         "drogas_sd",
-        "otras_drogas",
+        "lavado",
         "migrantes",
-        "lavado"
+        "otras_drogas",
+        "sinteticas",
+        "trata"
       ],
-      "nota": "La lista de la Fiscalía de Chile le atribuye tráfico de drogas y lavado de activos. En otro pasaje, el mismo informe precisa que el tráfico de drogas incluye el cultivo de cannabis. También le atribuye tráfico de migrantes.",
+      "nota": "La lista de la Fiscalía de Chile le atribuye tráfico de drogas y lavado de activos. En otro pasaje, el mismo informe precisa que el tráfico de drogas incluye el cultivo de cannabis. También le atribuye tráfico de migrantes.\n\nSegún InSight Crime y la Universidad Andrés Bello, la organización compraba ketamina y éxtasis para venderlos en sus locales. También explotaba sexualmente a mujeres en esos locales.",
       "fuente_ids": [
-        "s1"
+        "s1",
+        "s2",
+        "s3"
       ],
       "confianza": "alta"
+    },
+    {
+      "pais": "ESP",
+      "nivel": "limitada",
+      "zonas": [
+        "Barcelona"
+      ],
+      "delitos": [
+        "otras_drogas",
+        "migrantes"
+      ],
+      "nota": "En abril de 2021, la policía española detuvo a 65 personas y halló 13 galpones con unas 40.000 plantas de marihuana. Según InSight Crime, el esquema era el mismo de Chile. Las familias Lin y Zheng Wei dirigían la red.",
+      "fuente_ids": [
+        "s2",
+        "s3"
+      ],
+      "confianza": "media"
+    },
+    {
+      "pais": "PER",
+      "nivel": "limitada",
+      "zonas": [
+        "Chiclayo"
+      ],
+      "delitos": [
+        "otras_drogas"
+      ],
+      "nota": "Según la Universidad Andrés Bello, la organización tenía centros de producción en Chiclayo. Dos imputados de la causa chilena huyeron a Perú.",
+      "fuente_ids": [
+        "s2"
+      ],
+      "confianza": "media"
     }
   ],
   "vinculos": [],
-  "notas_controversia": "Esta ficha es preliminar. Se basa solo en el Informe de Crimen Organizado en Chile 2026 de la Fiscalía de Chile. El atlas no investigó aún la presencia y las actividades de la organización en su país de origen.\n\nLa Fiscalía advierte que no todas las organizaciones de su lista tienen el mismo nivel de presencia en Chile. La lista considera las investigaciones formalizadas hasta 2025 (la formalización es el acto en que el fiscal comunica cargos ante un juez).",
+  "notas_controversia": "Según el informe de la Universidad Andrés Bello, se sabe poco de la organización. Muchos datos de ese informe provienen de prensa. Los vínculos con Reino Unido y Canadá provienen de declaraciones de detenidos.\n\nEl mismo informe sugiere que Argentina puede ser la principal base de la organización en la región. Se apoya en un allanamiento de 2021 cerca de Buenos Aires. El atlas no registra esa presencia porque no encontró una segunda fuente.\n\nLa Fiscalía advierte que no todas las organizaciones de su lista tienen el mismo nivel de presencia en Chile. La lista considera las investigaciones formalizadas hasta 2025 (la formalización es el acto en que el fiscal comunica cargos ante un juez).",
   "confianza_general": "media",
   "registro_nacional": "CHL",
   "modelo_chile": "infraestructura",
@@ -64,6 +135,24 @@
       "fecha": "2026-11-17",
       "url": "https://www.fiscaliadechile.cl/sites/default/files/2026-11/Informe_crimen_organizado_2026_vf_17_11_final.pdf",
       "categoria": "oficial",
+      "verificada": true
+    },
+    {
+      "id": "s2",
+      "titulo": "Radiografía a las principales organizaciones criminales transnacionales en Chile: Clan Bang",
+      "editor": "Observatorio del Crimen Organizado y Terrorismo, Universidad Andrés Bello (Urquízar, P., Rosales, B. y Abrigo, V.)",
+      "fecha": "2026-02-03",
+      "url": "https://ipp.unab.cl/wp-content/uploads/2026/02/20260203-OCRIT-UNAB_Informe-Radiografia-a-las-principales-organizaciones-criminales-transnacionales-en-Chile_Clan-Bang.pdf",
+      "categoria": "academica",
+      "verificada": true
+    },
+    {
+      "id": "s3",
+      "titulo": "Why Chinese Mafias Are Moving Into Chile",
+      "editor": "InSight Crime",
+      "fecha": "2023-09-14",
+      "url": "https://insightcrime.org/news/why-chinese-mafias-are-moving-into-chile/",
+      "categoria": "investigacion",
       "verificada": true
     }
   ]

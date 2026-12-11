@@ -5,24 +5,68 @@
   "alias": [],
   "tipo": "banda",
   "pais_origen": "VEN",
-  "fundacion": "",
-  "resumen": "Los Melean son una organización criminal de origen venezolano. La Fiscalía de Chile la incluye entre las 15 organizaciones criminales transnacionales con presencia acreditada en el país. Esa lista figura en su Informe de Crimen Organizado en Chile 2026.\n\nLa Fiscalía de Chile la ubica entre las organizaciones de renta predatoria. Estas organizaciones viven de la extorsión y la usura, sin la base del mercado de drogas.",
-  "situacion_actual": "La organización ya figuraba en la lista del informe de 2025. El informe de 2026 no describe causas específicas contra sus integrantes en Chile.",
+  "fundacion": "1976",
+  "resumen": "Los Meleán son una organización criminal familiar del estado de Zulia (Venezuela). Según InSight Crime, entraron al crimen organizado en 1976, probablemente desde el municipio de Santa Rita. Vivían de la extorsión («vacunas») a empresas y del robo de vehículos.\n\nLa Fiscalía de Chile la incluye entre las 15 organizaciones criminales transnacionales con presencia acreditada en el país. La ubica entre las organizaciones de renta predatoria, que viven de la extorsión y la usura.",
+  "situacion_actual": "Según InSight Crime (actualización de agosto de 2026), los Meleán ya no existen como grupo armado. Algunos integrantes mantienen intereses criminales.\n\nEn Chile, la policía detuvo en Santiago a Orlando Antonio Báez Montiel, presunto líder de la organización en el país. Venezuela lo acusaba de un homicidio cometido en Maracaibo en 2016.",
   "estructura": "",
-  "lideres": [],
+  "lideres": [
+    {
+      "nombre": "Antonio Jesús Meleán Vergel",
+      "alias": "Antonito",
+      "rol": "Fundador y patriarca",
+      "estado": "Murió asesinado en 2008.",
+      "fuente_ids": [
+        "s2"
+      ]
+    },
+    {
+      "nombre": "Tirso Antonio Meleán",
+      "alias": "Tirsito",
+      "rol": "Hijo del fundador. Asumió el mando después de 2008",
+      "estado": "Lo detuvieron en Texas (EE. UU.) en 2018 por tráfico de armas. EE. UU. lo deportó a Venezuela en 2021. InSight Crime no aclara su situación actual.",
+      "fuente_ids": [
+        "s2"
+      ]
+    },
+    {
+      "nombre": "Bernardino Meleán Frontado",
+      "alias": "Willy",
+      "rol": "Dirigió la organización mientras Tirsito estaba detenido",
+      "estado": "Murió en un enfrentamiento con autoridades colombianas el 7 de noviembre de 2020.",
+      "fuente_ids": [
+        "s2"
+      ]
+    },
+    {
+      "nombre": "Orlando Antonio Báez Montiel",
+      "alias": "",
+      "rol": "Presunto líder de la organización en Chile",
+      "estado": "Lo detuvieron en Santiago. La fuente no indica la fecha ni el estado de la causa.",
+      "fuente_ids": [
+        "s3"
+      ]
+    }
+  ],
   "designaciones": [],
   "delitos": [
-    "extorsion"
+    "extorsion",
+    "robo"
   ],
   "presencia": [
     {
       "pais": "VEN",
       "nivel": "base",
-      "zonas": [],
-      "delitos": [],
-      "nota": "El informe de la Fiscalía de Chile indica este origen. El atlas no investigó aún la actividad actual de la organización en este país.",
+      "zonas": [
+        "Zulia: Santa Rita y Maracaibo"
+      ],
+      "delitos": [
+        "extorsion",
+        "robo"
+      ],
+      "nota": "Según InSight Crime, la organización extorsionaba a empresas y robaba vehículos en Zulia. La misma fuente afirma que ya no existe como grupo armado.",
       "fuente_ids": [
-        "s1"
+        "s1",
+        "s2"
       ],
       "confianza": "media"
     },
@@ -37,13 +81,30 @@
       ],
       "nota": "Según la Fiscalía de Chile, la organización comete extorsión en Chile.",
       "fuente_ids": [
-        "s1"
+        "s1",
+        "s3"
       ],
       "confianza": "alta"
+    },
+    {
+      "pais": "COL",
+      "nivel": "limitada",
+      "zonas": [
+        "Cundinamarca",
+        "Magdalena",
+        "La Guajira",
+        "Santander"
+      ],
+      "delitos": [],
+      "nota": "Según InSight Crime, Willy Meleán intentó operar en estos departamentos, pero la organización no echó raíces. Willy murió en Colombia en 2020.",
+      "fuente_ids": [
+        "s2"
+      ],
+      "confianza": "media"
     }
   ],
   "vinculos": [],
-  "notas_controversia": "Esta ficha es preliminar. Se basa solo en el Informe de Crimen Organizado en Chile 2026 de la Fiscalía de Chile. El atlas no investigó aún la presencia y las actividades de la organización en su país de origen.\n\nLa Fiscalía advierte que no todas las organizaciones de su lista tienen el mismo nivel de presencia en Chile. La lista considera las investigaciones formalizadas hasta 2025 (la formalización es el acto en que el fiscal comunica cargos ante un juez).",
+  "notas_controversia": "Las fuentes discrepan sobre la vigencia de la organización. InSight Crime afirma que ya no existe como grupo armado. La Fiscalía de Chile la incluye en su lista de 2026 por investigaciones formalizadas hasta 2025.\n\nEl atlas no puede confirmar que la estructura de Chile dependa de la familia Meleán de Zulia. Las fuentes chilenas usan el mismo nombre, pero no describen esa relación.\n\nLa Fiscalía advierte que no todas las organizaciones de su lista tienen el mismo nivel de presencia en Chile. La lista considera las investigaciones formalizadas hasta 2025 (la formalización es el acto en que el fiscal comunica cargos ante un juez).",
   "confianza_general": "media",
   "registro_nacional": "CHL",
   "modelo_chile": "renta",
@@ -55,6 +116,24 @@
       "fecha": "2026-11-17",
       "url": "https://www.fiscaliadechile.cl/sites/default/files/2026-11/Informe_crimen_organizado_2026_vf_17_11_final.pdf",
       "categoria": "oficial",
+      "verificada": true
+    },
+    {
+      "id": "s2",
+      "titulo": "Los Meleán (perfil)",
+      "editor": "InSight Crime",
+      "fecha": "2026-08-03",
+      "url": "https://insightcrime.org/es/noticias-crimen-organizado-venezuela/los-melean/",
+      "categoria": "investigacion",
+      "verificada": true
+    },
+    {
+      "id": "s3",
+      "titulo": "No solo el Tren de Aragua: las otras bandas criminales venezolanas detectadas en Chile por la Fiscalía",
+      "editor": "Ex-Ante",
+      "fecha": "2024-12-24",
+      "url": "https://www.ex-ante.cl/nacional/no-solo-el-tren-de-aragua-las-otras-bandas-criminales-venezolanas-detectadas-en-chile-por-la-fiscalia/",
+      "categoria": "prensa",
       "verificada": true
     }
   ]

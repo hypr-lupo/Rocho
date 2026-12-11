@@ -1313,7 +1313,7 @@
           text: `El atlas reúne ${A.orgs.length} organizaciones criminales que operan en América Latina, vigentes al ${fmtFecha(A.meta.corte)}. Incluye cárteles y redes criminales, facciones carcelarias, megabandas, bandas y pandillas transnacionales. También incluye grupos armados de origen político o paramilitar que hoy dependen de economías ilícitas. Se eligió cada organización por su alcance transnacional o por su impacto en la seguridad del país donde opera.`,
         }),
         h('p', {
-          text: `${N_REG} de las organizaciones son fichas preliminares del registro nacional de Chile (vea la sección siguiente). El atlas no incluye una línea de tiempo. Describe la situación a la fecha de corte (la fecha hasta la que llegan los datos).`,
+          text: `${N_REG} de las organizaciones son fichas del registro nacional de Chile (vea la sección siguiente). El atlas no incluye una línea de tiempo. Describe la situación a la fecha de corte (la fecha hasta la que llegan los datos).`,
         }),
         h('h2', { text: 'Fuentes y verificación' }),
         h('p', {
@@ -1322,12 +1322,15 @@
         h('p', {
           text: 'El proceso tuvo tres etapas. Primero, agentes de investigación recopilaron los datos con búsquedas en la web. Luego, verificadores independientes revisaron cada ficha con criterio adversarial: su tarea era encontrar errores. Los verificadores abrieron las fuentes, actualizaron los hechos de 2026 y eliminaron o rebajaron las afirmaciones sin respaldo. Por último, una revisión de coherencia entre fichas corrigió contradicciones y agregó vínculos documentados que faltaban. Si el enlace de una fuente no se pudo abrir durante la verificación, la fuente lleva la marca «enlace no verificado».',
         }),
+        h('p', {
+          text: 'El 11 de diciembre de 2026, una actualización agregó los hechos principales ocurridos desde el 5 de octubre de 2026, la fecha de corte anterior. Esa actualización no repitió la verificación adversarial completa. Los textos que dicen «al 5 de octubre de 2026» describen hechos verificados a esa fecha.',
+        }),
         h('h2', { text: 'Registro nacional de Chile' }),
         h('p', {
           text: 'El 18 de noviembre de 2026, la Fiscalía de Chile presentó su Informe de Crimen Organizado en Chile 2026. El informe lista 15 organizaciones criminales transnacionales con presencia acreditada en el país. El atlas incorpora las 15. Tres ya tenían ficha: el Tren de Aragua, Los Lobos y Los Pulpos. Los Chone Killers tienen ahora una ficha propia, con fuentes de Ecuador y EE. UU.',
         }),
         h('p', {
-          text: `Las otras ${N_REG} organizaciones son fichas preliminares del registro nacional. Esas fichas se basan solo en el informe de la Fiscalía. Su presencia en Chile tiene nivel operativo y confianza alta, porque la fuente es oficial. Su presencia en el país de origen tiene confianza media y no indica delitos, porque el atlas no la investigó aún.`,
+          text: `Las otras ${N_REG} organizaciones son fichas del registro nacional. Esas fichas parten del informe de la Fiscalía. Su presencia en Chile tiene nivel operativo y confianza alta, porque la fuente es oficial. En diciembre de 2026, el atlas las completó con fuentes del país de origen y con prensa chilena. Para Los Loyalty y Confederación no encontró fuentes abiertas fuera del informe.`,
         }),
         h('p', {
           text: 'El filtro «Registro nacional» permite excluir estas fichas. Sin esa exclusión, el mapa y la matriz pueden sobrerrepresentar a Chile frente a países sin un registro equivalente. Al abrir Chile en el mapa o en la matriz, el panel «Contexto nacional» resume las cifras y las rutas del informe.',
@@ -1468,8 +1471,8 @@
           ? h(
               'div',
               { class: 'note-box note-box--reg', style: 'margin-top:12px' },
-              h('b', { text: 'Ficha preliminar del registro nacional. ' }),
-              `La ficha se basa en el registro oficial de ${pais(o.registro_nacional)}. El atlas no investigó aún esta organización en su país de origen. Para excluir estas fichas, desmarque el filtro «Registro nacional».`
+              h('b', { text: 'Ficha del registro nacional. ' }),
+              `La ficha parte del registro oficial de ${pais(o.registro_nacional)}. Las fuentes sobre la organización fuera de ese registro son escasas. Para excluir estas fichas, desmarque el filtro «Registro nacional».`
             )
           : null,
         h(
@@ -1481,12 +1484,7 @@
         ),
         h('h3', { text: 'Resumen' }),
         h('p', { text: o.resumen }),
-        h('h3', {
-          text:
-            o.registro_nacional && CTX[o.registro_nacional]
-              ? `Situación según el registro nacional (${fmtFecha(CTX[o.registro_nacional].fecha)})`
-              : `Situación al ${fmtFecha(A.meta.corte)}`,
-        }),
+        h('h3', { text: `Situación al ${fmtFecha(A.meta.corte)}` }),
         h('p', { text: o.situacion_actual })
       );
       if (o.estructura) nodes.push(h('h3', { text: 'Estructura' }), h('p', { text: o.estructura }));

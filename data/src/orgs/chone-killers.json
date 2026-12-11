@@ -67,6 +67,15 @@
         "s3",
         "s4"
       ]
+    },
+    {
+      "autoridad": "Estados Unidos y 14 gobiernos de América Latina y el Caribe (declaración conjunta «Escudo de las Américas»)",
+      "categoria": "Declaración política no vinculante. Incluye a los Chone Killers entre 24 grupos objeto de sanciones coordinadas, entre ellas el bloqueo de bienes",
+      "fecha": "2026-09-22",
+      "fuente_ids": [
+        "s6",
+        "s7"
+      ]
     }
   ],
   "delitos": [
@@ -112,7 +121,7 @@
     }
   ],
   "vinculos": [],
-  "notas_controversia": "Las fuentes discrepan sobre su alcance internacional. En julio de 2026, un analista de InSight Crime afirmó que la banda nunca había operado fuera de Ecuador. En noviembre de 2026, la Fiscalía de Chile acreditó su presencia en Tarapacá.\n\nLas fuentes también discrepan sobre el número de facciones. InSight Crime cita al menos cinco, según la Policía de Durán. Infobae menciona unos diez subgrupos.\n\nEl atlas no pudo confirmar si la organización figura en la lista de la declaración del Escudo de las Américas (septiembre de 2026).",
+  "notas_controversia": "Las fuentes discrepan sobre su alcance internacional. En julio de 2026, un analista de InSight Crime afirmó que la banda nunca había operado fuera de Ecuador. En noviembre de 2026, la Fiscalía de Chile acreditó su presencia en Tarapacá.\n\nLas fuentes también discrepan sobre el número de facciones. InSight Crime cita al menos cinco, según la Policía de Durán. Infobae menciona unos diez subgrupos.\n\nEl Comercio e Infobae confirman que la organización figura entre los 24 grupos de la declaración del Escudo de las Américas (septiembre de 2026). El atlas no pudo abrir el texto oficial de la declaración.",
   "confianza_general": "media",
   "modelo_chile": "control",
   "fuentes": [
@@ -158,6 +167,24 @@
       "editor": "Infobae",
       "fecha": "2026-10-01",
       "url": "https://www.infobae.com/america/america-latina/2026/10/01/guerra-entre-bandas-en-ecuador-los-antiguos-aliados-se-enfrentan-y-los-enemigos-ahora-pactan/",
+      "categoria": "prensa",
+      "verificada": true
+    },
+    {
+      "id": "s6",
+      "titulo": "15 naciones del Escudo de las Américas bloquean bienes a 24 grupos narcoterroristas",
+      "editor": "El Comercio (Ecuador)",
+      "fecha": "2026-09-22",
+      "url": "https://www.elcomercio.com/actualidad/seguridad/naciones-escudo-americas-bloquean-bienes-24-grupos/",
+      "categoria": "prensa",
+      "verificada": true
+    },
+    {
+      "id": "s7",
+      "titulo": "Estas son las bandas criminales bajo la lupa del Escudo de las Américas que ya operan en Chile",
+      "editor": "Infobae",
+      "fecha": "2026-09-24",
+      "url": "https://www.infobae.com/america/america-latina/2026/09/24/estas-son-las-bandas-criminales-bajo-la-lupa-del-escudo-de-las-americas-que-ya-operan-en-chile/",
       "categoria": "prensa",
       "verificada": true
     }

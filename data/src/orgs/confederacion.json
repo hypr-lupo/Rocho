@@ -22,7 +22,7 @@
       "nivel": "base",
       "zonas": [],
       "delitos": [],
-      "nota": "El informe de la Fiscalía de Chile indica este origen. El atlas no investigó aún la actividad actual de la organización en este país.",
+      "nota": "El informe de la Fiscalía de Chile indica este origen. El atlas no encontró fuentes sobre la actividad actual de la organización en este país.",
       "fuente_ids": [
         "s1"
       ],
@@ -47,7 +47,7 @@
     }
   ],
   "vinculos": [],
-  "notas_controversia": "Esta ficha es preliminar. Se basa solo en el Informe de Crimen Organizado en Chile 2026 de la Fiscalía de Chile. El atlas no investigó aún la presencia y las actividades de la organización en su país de origen.\n\nLa Fiscalía advierte que no todas las organizaciones de su lista tienen el mismo nivel de presencia en Chile. La lista considera las investigaciones formalizadas hasta 2025 (la formalización es el acto en que el fiscal comunica cargos ante un juez).",
+  "notas_controversia": "Esta ficha se basa solo en el Informe de Crimen Organizado en Chile 2026 de la Fiscalía de Chile. El atlas buscó fuentes abiertas sobre esta organización en diciembre de 2026. No encontró fuentes de prensa de referencia ni de investigación especializada que la describan fuera del informe de la Fiscalía.\n\nLa Fiscalía advierte que no todas las organizaciones de su lista tienen el mismo nivel de presencia en Chile. La lista considera las investigaciones formalizadas hasta 2025 (la formalización es el acto en que el fiscal comunica cargos ante un juez).",
   "confianza_general": "media",
   "registro_nacional": "CHL",
   "modelo_chile": "infraestructura",

@@ -6,13 +6,25 @@
   "tipo": "banda",
   "pais_origen": "COL",
   "fundacion": "",
-  "resumen": "La Empresa es una organización criminal de origen colombiano. La Fiscalía de Chile la incluye entre las 15 organizaciones criminales transnacionales con presencia acreditada en el país. Esa lista figura en su Informe de Crimen Organizado en Chile 2026.\n\nLa Fiscalía de Chile la ubica entre las organizaciones de renta predatoria. Estas organizaciones viven de la extorsión y la usura, sin la base del mercado de drogas.",
-  "situacion_actual": "La organización ya figuraba en la lista del informe de 2025. El informe de 2026 no describe causas específicas contra sus integrantes en Chile.",
+  "resumen": "La Empresa es una organización de prestamistas ilegales de origen colombiano. Funcionaba como una entidad financiera, con roles definidos, jerarquía y más de 20 oficinas en Chile. Prestaba dinero a comerciantes, sobre todo informales, con intereses superiores a los legales.\n\nLa Fiscalía de Chile la incluye entre las 15 organizaciones criminales transnacionales con presencia acreditada en el país. La ubica entre las organizaciones de renta predatoria, que viven de la extorsión y la usura sin la base del mercado de drogas.",
+  "situacion_actual": "En noviembre de 2024, la policía detuvo a 44 personas en Chile. Según The Clinic, 43 eran colombianas. La Fiscalía formalizó a 45 imputados. En mayo de 2026, el Juzgado de Garantía de Valparaíso condenó a Steven Enríquez Borrero, jefe de la organización en Chile, a unos ocho años.\n\nCon esa sentencia, la causa sumó cinco condenas que alcanzan a 45 imputados. Según BioBioChile, otros cuatro imputados están detenidos en Colombia, en proceso de extradición.",
   "estructura": "",
-  "lideres": [],
+  "lideres": [
+    {
+      "nombre": "Steven Enríquez Borrero",
+      "alias": "",
+      "rol": "Jefe de la organización en Chile",
+      "estado": "Está condenado. En mayo de 2026, el Juzgado de Garantía de Valparaíso lo condenó por asociación criminal, usura reiterada, lavado de dinero y tráfico de migrantes. Debe cumplir la pena en Chile y luego será expulsado.",
+      "fuente_ids": [
+        "s3"
+      ]
+    }
+  ],
   "designaciones": [],
   "delitos": [
-    "extorsion"
+    "extorsion",
+    "lavado",
+    "migrantes"
   ],
   "presencia": [
     {
@@ -20,9 +32,10 @@
       "nivel": "base",
       "zonas": [],
       "delitos": [],
-      "nota": "El informe de la Fiscalía de Chile indica este origen. El atlas no investigó aún la actividad actual de la organización en este país.",
+      "nota": "El informe de la Fiscalía de Chile indica este origen. Según BioBioChile, la organización enviaba utilidades a sus jefes en Colombia. El atlas no encontró fuentes sobre su actividad en Colombia.",
       "fuente_ids": [
-        "s1"
+        "s1",
+        "s3"
       ],
       "confianza": "media"
     },
@@ -30,20 +43,26 @@
       "pais": "CHL",
       "nivel": "operativa",
       "zonas": [
-        "Región de Valparaíso"
+        "Región de Valparaíso",
+        "Región Metropolitana (Santiago)",
+        "Región de O'Higgins (Rancagua)"
       ],
       "delitos": [
-        "extorsion"
+        "extorsion",
+        "lavado",
+        "migrantes"
       ],
-      "nota": "Según la Fiscalía de Chile, la organización comete en Chile usura (préstamos con intereses ilegales), amenazas y extorsión.",
+      "nota": "Según la Fiscalía de Chile, la organización comete en Chile usura (préstamos con intereses ilegales), amenazas y extorsión.\n\nSegún la prensa, la organización operaba también en la Región Metropolitana y en Rancagua. Enviaba parte de las utilidades a sus jefes en Colombia por medio de una casa de cambio. La Policía de Investigaciones (PDI) identificó movimientos bancarios por más de 6.500 millones de pesos.",
       "fuente_ids": [
-        "s1"
+        "s1",
+        "s2",
+        "s3"
       ],
       "confianza": "alta"
     }
   ],
   "vinculos": [],
-  "notas_controversia": "Esta ficha es preliminar. Se basa solo en el Informe de Crimen Organizado en Chile 2026 de la Fiscalía de Chile. El atlas no investigó aún la presencia y las actividades de la organización en su país de origen.\n\nLa Fiscalía advierte que no todas las organizaciones de su lista tienen el mismo nivel de presencia en Chile. La lista considera las investigaciones formalizadas hasta 2025 (la formalización es el acto en que el fiscal comunica cargos ante un juez).",
+  "notas_controversia": "Según The Clinic, la organización operaba también en Uruguay y Panamá. El atlas no encontró otras fuentes que lo confirmen. Por eso no registra esa presencia.\n\nEn Buenaventura (Colombia) existió otra banda llamada «La Empresa», antecesora de los Shottas y los Espartanos. Las fuentes no relacionan esa banda con la organización de prestamistas.\n\nLa Fiscalía advierte que no todas las organizaciones de su lista tienen el mismo nivel de presencia en Chile. La lista considera las investigaciones formalizadas hasta 2025 (la formalización es el acto en que el fiscal comunica cargos ante un juez).",
   "confianza_general": "media",
   "registro_nacional": "CHL",
   "modelo_chile": "renta",
@@ -55,6 +74,24 @@
       "fecha": "2026-11-17",
       "url": "https://www.fiscaliadechile.cl/sites/default/files/2026-11/Informe_crimen_organizado_2026_vf_17_11_final.pdf",
       "categoria": "oficial",
+      "verificada": true
+    },
+    {
+      "id": "s2",
+      "titulo": "La caída de «La Empresa», la banda internacional de prestamistas ilegales que terminó con 42 colombianos en prisión preventiva",
+      "editor": "The Clinic",
+      "fecha": "2024-11-27",
+      "url": "https://www.theclinic.cl/2024/11/27/la-caida-de-la-empresa-la-banda-internacional-de-prestamistas-ilegales-que-termino-con-42-colombianos-en-prision-preventiva/",
+      "categoria": "prensa",
+      "verificada": true
+    },
+    {
+      "id": "s3",
+      "titulo": "Banda «La Empresa»: condenan a 8 años de cárcel a colombiano líder de prestamistas ilegales",
+      "editor": "BioBioChile",
+      "fecha": "2026-05-20",
+      "url": "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/05/20/banda-la-empresa-condenan-a-8-anos-de-carcel-a-colombiano-lider-de-prestamistas-ilegales.shtml",
+      "categoria": "prensa",
       "verificada": true
     }
   ]

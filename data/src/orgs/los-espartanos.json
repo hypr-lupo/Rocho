@@ -5,11 +5,32 @@
   "alias": [],
   "tipo": "banda",
   "pais_origen": "COL",
-  "fundacion": "",
-  "resumen": "Los Espartanos son una organización criminal originaria de Buenaventura, en el departamento colombiano del Valle del Cauca. La Fiscalía de Chile la incluye entre las 15 organizaciones criminales transnacionales con presencia acreditada en el país. Esa lista figura en su Informe de Crimen Organizado en Chile 2026.\n\nLa Fiscalía de Chile la acerca al modelo de control territorial. En ese modelo, la organización combina la extorsión, el secuestro o el sicariato con mercados ilícitos.",
-  "situacion_actual": "La organización ya figuraba en la lista del informe de 2025. El informe de 2026 no describe causas específicas contra sus integrantes en Chile.",
+  "fundacion": "2020",
+  "resumen": "Los Espartanos son una banda de Buenaventura (Colombia). Nacieron en diciembre de 2020, cuando una ruptura interna dividió a la banda La Local en los Espartanos y los Shottas. Sus raíces llegan al Bloque Calima de las Autodefensas Unidas de Colombia (AUC).\n\nSegún InSight Crime, la banda controla la zona insular de Buenaventura (comunas 1 a 5), donde están los puertos. Vive del narcotráfico, el microtráfico, la extorsión y los préstamos «gota a gota» (préstamos usureros de cobro diario). Desde 2022 controla también el abastecimiento urbano de alimentos.\n\nLa Fiscalía de Chile la incluye entre las 15 organizaciones criminales transnacionales con presencia acreditada en el país. La acerca al modelo de control territorial.",
+  "situacion_actual": "La policía boliviana detuvo a Jorge Isaac Campaz Jiménez, alias Mapaya, el 6 de abril de 2026, en las afueras de Santa Cruz. Bolivia lo extraditó a Colombia, según la Policía Nacional de Colombia (30 de octubre de 2026). Fue el líder de la banda durante unos 14 años.\n\nLa tregua de octubre de 2022 con los Shottas se rompió a comienzos de 2025. En febrero de 2025, los Espartanos abandonaron la mesa de diálogo. Según InSight Crime, el pacto se reanudó meses después, pero la violencia sigue fluctuando.\n\nEn Chile, la policía detuvo a 32 integrantes de la banda en Santiago en febrero de 2025.",
   "estructura": "",
-  "lideres": [],
+  "lideres": [
+    {
+      "nombre": "Jorge Isaac Campaz Jiménez",
+      "alias": "Mapaya",
+      "rol": "Líder principal de la banda",
+      "estado": "Está detenido en Colombia. La policía boliviana lo detuvo el 6 de abril de 2026 cerca de Santa Cruz, con otros 10 colombianos y 2 bolivianos. Bolivia lo extraditó a Colombia (anuncio del 30 de octubre de 2026). Colombia lo requiere para cumplir una condena de 98 meses por concierto para delinquir agravado y homicidio agravado.",
+      "fuente_ids": [
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "nombre": "Luis Eduardo Cuadros González",
+      "alias": "El Burro",
+      "rol": "Presunto cabecilla de la banda en Santiago de Chile, según El Tiempo",
+      "estado": "La fuente no indica su situación judicial.",
+      "fuente_ids": [
+        "s5"
+      ]
+    }
+  ],
   "designaciones": [],
   "delitos": [
     "drogas_sd",
@@ -24,23 +45,32 @@
       "pais": "COL",
       "nivel": "base",
       "zonas": [
-        "Valle del Cauca: Buenaventura"
+        "Valle del Cauca: Buenaventura (comunas 1 a 5, zona insular y puertos)"
       ],
-      "delitos": [],
-      "nota": "El informe de la Fiscalía de Chile indica este origen. El atlas no investigó aún la actividad actual de la organización en este país.",
+      "delitos": [
+        "drogas_sd",
+        "narcomenudeo",
+        "extorsion",
+        "sicariato",
+        "robo"
+      ],
+      "nota": "Según la Policía Nacional de Colombia, la banda comete tráfico de estupefacientes, microtráfico, hurtos y extorsión a comerciantes y transportistas. También controla los alimentos que ingresan al puerto y comete homicidios y desplazamiento forzado.",
       "fuente_ids": [
-        "s1"
+        "s1",
+        "s2",
+        "s4"
       ],
-      "confianza": "media"
+      "confianza": "alta"
     },
     {
       "pais": "CHL",
       "nivel": "operativa",
       "zonas": [
-        "Región de Tarapacá",
+        "Región Metropolitana",
+        "Región Metropolitana (Santiago: barrio Franklin)",
         "Región de Antofagasta",
         "Región de Atacama",
-        "Región Metropolitana"
+        "Región de Tarapacá"
       ],
       "delitos": [
         "drogas_sd",
@@ -50,15 +80,42 @@
         "armas",
         "robo"
       ],
-      "nota": "Según la Fiscalía de Chile, la organización comete en Chile tráfico de drogas, homicidios, extorsión, secuestros, tráfico de armas, amenazas y robos. El informe no indica qué drogas trafica.",
+      "nota": "Según la Fiscalía de Chile, la organización comete en Chile tráfico de drogas, homicidios, extorsión, secuestros, tráfico de armas, amenazas y robos. El informe no indica qué drogas trafica.\n\nSegún El Tiempo, la banda opera en Santiago desde 2021, en el barrio Franklin. Allí comete extorsión, préstamos «gota a gota» y microtráfico. En febrero de 2025, la policía detuvo a más de 30 integrantes y allanó 48 locales.",
       "fuente_ids": [
-        "s1"
+        "s1",
+        "s3",
+        "s5"
       ],
       "confianza": "alta"
+    },
+    {
+      "pais": "BOL",
+      "nivel": "limitada",
+      "zonas": [
+        "Santa Cruz"
+      ],
+      "delitos": [],
+      "nota": "La policía boliviana detuvo al líder de la banda cerca de Santa Cruz en abril de 2026. Cinco de los colombianos detenidos con él tenían condenas previas por drogas en Chile y habían sido expulsados de ese país. Las fuentes no describen actividades de la banda en Bolivia.",
+      "fuente_ids": [
+        "s3",
+        "s4"
+      ],
+      "confianza": "media"
     }
   ],
-  "vinculos": [],
-  "notas_controversia": "Esta ficha es preliminar. Se basa solo en el Informe de Crimen Organizado en Chile 2026 de la Fiscalía de Chile. El atlas no investigó aún la presencia y las actividades de la organización en su país de origen.\n\nLa Fiscalía advierte que no todas las organizaciones de su lista tienen el mismo nivel de presencia en Chile. La lista considera las investigaciones formalizadas hasta 2025 (la formalización es el acto en que el fiscal comunica cargos ante un juez).",
+  "vinculos": [
+    {
+      "destino": "emc",
+      "tipo": "alianza",
+      "descripcion": "Según InSight Crime, los Espartanos son aliados del Frente Jaime Martínez desde 2022. La alianza opera en la Comuna 12 y en zonas periféricas de Buenaventura.",
+      "vigencia": "vigente",
+      "fuente_ids": [
+        "s2"
+      ],
+      "confianza": "media"
+    }
+  ],
+  "notas_controversia": "La ficha combina el informe de la Fiscalía de Chile con fuentes colombianas y de investigación especializada. Las fuentes no indican qué drogas trafica la banda.\n\nInSight Crime advierte que la presencia de la banda en zonas portuarias de Chile, como Antofagasta, puede indicar una entrada en el narcotráfico. La fuente lo presenta como una alerta, no como un hecho confirmado.\n\nLa Fiscalía advierte que no todas las organizaciones de su lista tienen el mismo nivel de presencia en Chile. La lista considera las investigaciones formalizadas hasta 2025 (la formalización es el acto en que el fiscal comunica cargos ante un juez).",
   "confianza_general": "media",
   "registro_nacional": "CHL",
   "modelo_chile": "control",
@@ -70,6 +127,51 @@
       "fecha": "2026-11-17",
       "url": "https://www.fiscaliadechile.cl/sites/default/files/2026-11/Informe_crimen_organizado_2026_vf_17_11_final.pdf",
       "categoria": "oficial",
+      "verificada": true
+    },
+    {
+      "id": "s2",
+      "titulo": "Los Espartanos (perfil)",
+      "editor": "InSight Crime",
+      "fecha": "2026-07-09",
+      "url": "https://insightcrime.org/es/noticias-crimen-organizado-colombia/los-espartanos-2/",
+      "categoria": "investigacion",
+      "verificada": true
+    },
+    {
+      "id": "s3",
+      "titulo": "Bolivia captura a líder criminal colombiano «Mapaya», de los Espartanos",
+      "editor": "InSight Crime",
+      "fecha": "2026-04-16",
+      "url": "https://insightcrime.org/es/noticias/bolivia-captura-lider-criminal-colombiano-mapaya-espartanos/",
+      "categoria": "investigacion",
+      "verificada": true
+    },
+    {
+      "id": "s4",
+      "titulo": "Fue extraditado desde Bolivia alias Mapaya, cabecilla principal de Los Espartanos",
+      "editor": "Policía Nacional de Colombia",
+      "fecha": "2026-10-30",
+      "url": "https://www.policia.gov.co/noticia/fue-extraditado-desde-bolivia-alias-mapaya-cabecilla-principal-los-espartanos-uno-los-mas",
+      "categoria": "oficial",
+      "verificada": true
+    },
+    {
+      "id": "s5",
+      "titulo": "Así es como la guerra entre Shottas y Espartanos se trasladó a Chile",
+      "editor": "El Tiempo",
+      "fecha": "2025-07-03",
+      "url": "https://www.eltiempo.com/colombia/cali/asi-es-como-la-guerra-entre-shottas-y-espartanos-se-traslado-a-chile-barrio-chileno-la-pequena-buenaventura-3468443",
+      "categoria": "prensa",
+      "verificada": true
+    },
+    {
+      "id": "s6",
+      "titulo": "Los Shottas (perfil)",
+      "editor": "InSight Crime",
+      "fecha": "2026-05-26",
+      "url": "https://insightcrime.org/es/noticias-crimen-organizado-colombia/los-shottas/",
+      "categoria": "investigacion",
       "verificada": true
     }
   ]
