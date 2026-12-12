@@ -721,7 +721,7 @@ h1 {
   margin-inline: auto;
   padding: 14px var(--gutter) 24px;
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr) 400px;
+  grid-template-columns: 210px minmax(0, 1fr) clamp(460px, 38vw, 640px);
   gap: 16px;
   align-items: start;
 }
@@ -827,7 +827,7 @@ main { min-width: 0; outline: none; }
 
 /* ---------- Pantallas medianas: filtros en panel ---------- */
 @media (max-width: 1240px) {
-  .app { grid-template-columns: minmax(0, 1fr) 360px; }
+  .app { grid-template-columns: minmax(0, 1fr) clamp(400px, 42vw, 520px); }
   .btn--filtros { display: inline-flex; }
   .filtros {
     position: fixed;
