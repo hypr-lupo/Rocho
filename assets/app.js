@@ -117,6 +117,7 @@
     edges: Object.fromEntries(T.vinculos.map((v) => [v.id, true])),
     ext: true,
     registro: true,
+    redModo: 'focal',
   };
 
   // Familia y registro nacional (sin el filtro de delito).
@@ -247,6 +248,7 @@
       else if (m === 'oscuro') root.setAttribute('data-theme', 'dark');
       else root.removeAttribute('data-theme');
       btn.textContent = `Tema: ${m}`;
+      btn.title = 'Cambiar el tema de color';
     };
     let modo = store('atlas-tema') || 'sistema';
     if (!modos.includes(modo)) modo = 'sistema';
@@ -292,34 +294,41 @@
       update();
     });
 
-    const so = $('#f-org');
-    so.append(h('option', { value: '', text: 'Todas las organizaciones' }));
-    T.familias.forEach((f) => {
-      const g = h('optgroup', { label: f.nombre });
-      A.orgs
-        .filter((o) => o.familia === f.id)
-        .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'))
-        .forEach((o) => g.append(h('option', { value: o.id, text: o.registro_nacional ? `${o.nombre} (registro nacional)` : o.nombre })));
-      so.append(g);
-    });
-    so.addEventListener('change', () => {
-      state.org = so.value;
-      update();
-    });
-
     const sr = $('#f-registro');
     sr.addEventListener('change', () => {
       state.registro = sr.checked;
-      if (!state.registro && state.org && ORG[state.org] && ORG[state.org].registro_nacional) state.org = '';
+      if (!state.registro && state.org && ORG[state.org] && ORG[state.org].registro_nacional) Drawer.close();
       update();
     });
 
     $('#f-limpiar').addEventListener('click', () => {
       state.familia = 'todas';
       state.delito = '';
-      state.org = '';
       state.registro = true;
       update();
+    });
+
+    // Panel de filtros en pantallas medianas y angostas
+    const abrir = $('#abrir-filtros');
+    const velo = $('#velo');
+    const cerrarF = () => {
+      document.body.classList.remove('filtros-abiertos');
+      abrir.setAttribute('aria-expanded', 'false');
+      velo.hidden = true;
+    };
+    abrir.addEventListener('click', () => {
+      document.body.classList.add('filtros-abiertos');
+      abrir.setAttribute('aria-expanded', 'true');
+      velo.hidden = false;
+      $('#cerrar-filtros').focus();
+    });
+    $('#cerrar-filtros').addEventListener('click', () => {
+      cerrarF();
+      abrir.focus();
+    });
+    velo.addEventListener('click', cerrarF);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.body.classList.contains('filtros-abiertos')) cerrarF();
     });
   }
   const FAMILIA_CORTA = { narco: 'Cárteles y redes', faccion: 'Facciones y bandas', armado: 'Grupos armados' };
@@ -327,10 +336,22 @@
   function syncFilters() {
     $$('#f-familia button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fam === state.familia)));
     $('#f-delito').value = state.delito;
-    $('#f-org').value = state.org;
     $('#f-registro').checked = state.registro;
-    const activo = state.familia !== 'todas' || state.delito || state.org || !state.registro;
-    $('#f-limpiar').hidden = !activo;
+    const nAct = (state.familia !== 'todas' ? 1 : 0) + (state.delito ? 1 : 0) + (!state.registro ? 1 : 0);
+    $('#f-limpiar').hidden = !nAct;
+    const badge = $('#n-filtros');
+    badge.hidden = !nAct;
+    badge.textContent = String(nAct);
+    $('#abrir-filtros').setAttribute('aria-label', nAct ? `Filtros, ${nAct} activos` : 'Filtros');
+    const sel = $('#sel');
+    const so = state.org ? ORG[state.org] : null;
+    sel.hidden = !so;
+    if (so)
+      fill(sel,
+        h('span', { class: 'sel__t', text: 'Organización seleccionada' }),
+        h('span', { class: 'sel__n', text: so.nombre }),
+        h('button', { class: 'linkbtn', type: 'button', text: 'Quitar selección', onclick: () => Drawer.close() })
+      );
     const n = A.orgs.filter(orgPasa).length;
     const partes = [];
     if (state.familia !== 'todas') partes.push(FAMILIA_CORTA[state.familia]);
@@ -345,33 +366,33 @@
   const VIEWS = ['mapa', 'red', 'matriz', 'fichas', 'metodo'];
   function setView(v, push) {
     if (!VIEWS.includes(v)) v = 'mapa';
+    const cambio = state.view !== v;
     state.view = v;
+    document.body.dataset.view = v;
     VIEWS.forEach((x) => {
       $(`#view-${x}`).hidden = x !== v;
-      const t = $(`#tab-${x}`);
-      t.setAttribute('aria-selected', String(x === v));
-      t.tabIndex = x === v ? 0 : -1;
     });
-    if (push !== false) {
-      try {
-        history.replaceState(null, '', '#' + v);
-      } catch (e) {
-        /* file:// o marco restringido */
-      }
-    }
+    $$('[data-view]').forEach((b) => {
+      if (b.dataset.view === v) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
+    if (push !== false) escribirHash();
     render();
+    if (cambio && push !== false && window.scrollY > 200) window.scrollTo({ top: 0 });
   }
   function initTabs() {
-    const tabs = $$('.tab');
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => setView(t.dataset.view));
-      t.addEventListener('keydown', (e) => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        const j = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
-        tabs[j].focus();
-        setView(tabs[j].dataset.view);
-      });
-    });
+    $$('[data-view]').forEach((t) => t.addEventListener('click', () => setView(t.dataset.view)));
+  }
+  // Enlace compartible: vista y, si corresponde, la ficha abierta.
+  function escribirHash() {
+    const it = Drawer.actual();
+    let h = state.view;
+    if (it && (it.kind === 'org' || it.kind === 'pais' || it.kind === 'ext')) h += `/${it.kind === 'pais' ? 'p' : it.kind === 'ext' ? 'x' : 'o'}.${it.id}`;
+    try {
+      if (location.hash.slice(1) !== h) history.replaceState(null, '', '#' + h);
+    } catch (e) {
+      /* file:// o marco restringido */
+    }
   }
 
   function update() {
@@ -385,6 +406,7 @@
     else if (state.view === 'matriz') Matriz.render();
     else if (state.view === 'fichas') Fichas.render();
     else if (state.view === 'metodo') Metodo.render();
+    Drawer.refresh();
   }
 
   /* ================= MAPA ================= */
@@ -402,6 +424,44 @@
     if (hi === null) return `${lo}+`;
     return lo === hi ? `${lo}` : `${lo}–${hi}`;
   };
+
+  // Países ordenados por número de organizaciones (equivalente tabular del mapa).
+  function rankingPaises(onPick) {
+    const porPais = {};
+    presencias().forEach(({ o, p }) => {
+      (porPais[p.pais] = porPais[p.pais] || new Map()).set(o.id, o);
+    });
+    const filas = Object.entries(porPais)
+      .map(([a3, m]) => ({ a3, n: m.size, reg: Array.from(m.values()).filter((o) => o.registro_nacional).length }))
+      .sort((a, b) => b.n - a.n || pais(a.a3).localeCompare(pais(b.a3), 'es'));
+    const max = filas.length ? filas[0].n : 1;
+    const latam = filas.filter((f) => A.paises[f.a3] && A.paises[f.a3].latam);
+    const otros = filas.filter((f) => !(A.paises[f.a3] && A.paises[f.a3].latam));
+    const fila = (f) =>
+      h(
+        'li',
+        null,
+        h(
+          'button',
+          { type: 'button', onclick: () => onPick(f.a3) },
+          h('span', { class: 'rank__name', text: pais(f.a3) }),
+          h('span', { class: 'rank__val', text: String(f.n) }),
+          h('span', { class: 'rank__bar', 'aria-hidden': 'true' }, h('span', { style: `width:${(f.n / max) * 100}%` })),
+          f.reg ? h('span', { class: 'rank-reg', text: `${f.reg} de ${f.n} ${f.reg === 1 ? 'proviene' : 'provienen'} del registro nacional` }) : null
+        )
+      );
+    return {
+      n: filas.length,
+      lista: h(
+        'ul',
+        { class: 'rank' },
+        latam.length ? h('li', { class: 'rank-group', text: 'América Latina y el Caribe' }) : null,
+        latam.map(fila),
+        otros.length ? h('li', { class: 'rank-group', text: 'Fuera de la región' }) : null,
+        otros.map(fila)
+      ),
+    };
+  }
 
   const Mapa = (function () {
     const svg = d3.select('#map');
@@ -525,7 +585,6 @@
     function render() {
       if (!ensure()) return;
       const org = state.org ? ORG[state.org] : null;
-      const side = $('#map-side');
       const legend = $('#map-legend');
       gArcs.selectAll('*').remove();
       gMarks.selectAll('*').remove();
@@ -549,10 +608,12 @@
           const m = porPais[d.id];
           if (!m) return null;
           const lista = Array.from(m.keys()).map((id) => ORG[id].corto);
+          const nReg = Array.from(m.keys()).filter((id) => ORG[id].registro_nacional).length;
           return [
             h('strong', { text: pais(d.id) }),
             h('span', { class: 'tip__val', text: `${m.size} ` }),
             h('span', { text: m.size === 1 ? 'organización' : 'organizaciones' }),
+            nReg ? h('div', { text: `${nReg} de ellas ${nReg === 1 ? 'proviene' : 'provienen'} del registro nacional` }) : null,
             h('div', { class: 'tip__muted', text: lista.sort((a, b) => a.localeCompare(b, 'es')).join(', ') }),
           ];
         });
@@ -565,41 +626,7 @@
             h('span', { class: 'legend__item' }, h('span', { class: 'swatch', style: `background:var(--seq-${i + 1})` }), binLabel(MAP_BINS, i))
           ),
           h('span', { class: 'legend__item' }, h('span', { class: 'swatch', style: 'background:var(--land)' }), 'Sin registro'),
-          h('span', { class: 'legend__note', text: 'Arrastre el mapa para moverlo. Use la rueda de desplazamiento o los botones + y − para acercar o alejar el mapa.' })
-        );
-        // Lista lateral (equivalente tabular del mapa)
-        const filas = Object.entries(porPais)
-          .map(([a3, m]) => ({ a3, n: m.size, m }))
-          .sort((a, b) => b.n - a.n || pais(a.a3).localeCompare(pais(b.a3), 'es'));
-        const max = filas.length ? filas[0].n : 1;
-        const latam = filas.filter((f) => A.paises[f.a3] && A.paises[f.a3].latam);
-        const otros = filas.filter((f) => !(A.paises[f.a3] && A.paises[f.a3].latam));
-        const fila = (f) =>
-          h(
-            'li',
-            null,
-            h(
-              'button',
-              { type: 'button', onclick: () => Drawer.open({ kind: 'pais', id: f.a3 }) },
-              h('span', { class: 'rank__name', text: pais(f.a3) }),
-              h('span', { class: 'rank__val', text: String(f.n) }),
-              h('span', { class: 'rank__bar', 'aria-hidden': 'true' }, h('span', { style: `width:${(f.n / max) * 100}%` }))
-            )
-          );
-        fill(side, 
-          h('h3', { text: 'Países por número de organizaciones' }),
-          h('p', {
-            class: 'side__sub',
-            text: `${pl(filas.length, 'país', 'países')} con registro${state.familia !== 'todas' || state.delito || !state.registro ? ' según el filtro' : ''}. Seleccione un país para ver su detalle.`,
-          }),
-          h(
-            'ul',
-            { class: 'rank' },
-            latam.length ? h('li', { class: 'rank-group', text: 'América Latina y el Caribe' }) : null,
-            latam.map(fila),
-            otros.length ? h('li', { class: 'rank-group', text: 'Fuera de la región' }) : null,
-            otros.map(fila)
-          )
+          h('span', { class: 'legend__note', text: 'Seleccione un país para ver su detalle. Arrastre el mapa para moverlo y use la rueda o los botones + y − para acercarlo.' })
         );
       } else {
         // Modo organización
@@ -643,37 +670,11 @@
           h('span', { class: 'legend__item' }, h('span', { class: 'swatch', style: 'background:var(--focus);border-radius:50%;width:12px' }), 'Origen'),
           h('span', { class: 'legend__note', text: 'Las líneas unen el país de origen con cada país de presencia.' })
         );
-        const grupos = T.niveles.map((n) => ({
-          n,
-          items: pres.filter((p) => p.nivel === n.id).sort((a, b) => pais(a.pais).localeCompare(pais(b.pais), 'es')),
-        }));
-        fill(side, 
-          h('h3', { text: org.nombre }),
-          h('p', { class: 'side__sub' }, `${pl(pres.length, 'país', 'países')} · `, h('button', { class: 'linkbtn', type: 'button', onclick: () => Drawer.open({ kind: 'org', id: org.id }), text: 'Abrir ficha' })),
-          h(
-            'ul',
-            { class: 'rank' },
-            grupos
-              .filter((g) => g.items.length)
-              .map((g) => [
-                h('li', { class: 'rank-group', text: `${g.n.nombre} (${g.items.length})` }),
-                g.items.map((p) =>
-                  h(
-                    'li',
-                    null,
-                    h(
-                      'button',
-                      { type: 'button', onclick: () => Drawer.open({ kind: 'pais', id: p.pais }) },
-                      h('span', { class: 'rank__name', text: pais(p.pais) }),
-                      h('span', { class: 'chip chip--lvl-' + p.nivel, text: NIV[p.nivel].nombre }),
-                      p.zonas.length ? h('span', { class: 'rank__meta', text: p.zonas.slice(0, 4).join(', ') + (p.zonas.length > 4 ? '…' : '') }) : null
-                    )
-                  )
-                ),
-              ])
-          )
-        );
       }
+    }
+    function relayout() {
+      ready = false;
+      if (state.view === 'mapa') render();
     }
     function bindCountry(content) {
       paths
@@ -699,8 +700,14 @@
           }
         });
     }
-    return { render };
+    return { render, relayout };
   })();
+
+  // En el teléfono, el mapa y la red se ajustan al espacio que deja libre la hoja de la ficha.
+  function relayout() {
+    if (state.view === 'mapa') Mapa.relayout();
+    else if (state.view === 'red') Red.render();
+  }
 
   /* ================= RED ================= */
   const Red = (function () {
@@ -728,8 +735,15 @@
       .on('zoom', (e) => root.attr('transform', e.transform));
     svg.call(zoom).on('dblclick.zoom', null);
     const pos = {}; // posiciones persistentes por id
+    let ultimaClave = null;
     let sim = null;
     let rT;
+    $$('#net-modo button').forEach((b) =>
+      b.addEventListener('click', () => {
+        state.redModo = b.dataset.modo;
+        render();
+      })
+    );
     window.addEventListener('resize', () => {
       clearTimeout(rT);
       rT = setTimeout(() => {
@@ -775,7 +789,12 @@
           h('span', { class: 'dot dot--ext', 'aria-hidden': 'true' }),
           'Actores fuera del catálogo'
         ),
-        h('span', { class: 'legend__note', text: 'Los nodos se agrupan por región de origen. Una línea tenue indica confianza baja. La red omite las organizaciones sin vínculos documentados.' })
+        h('span', {
+          class: 'legend__note',
+          text: focal()
+            ? 'La organización seleccionada ocupa el centro. Sus contrapartes se ordenan por tipo de vínculo. Una línea tenue indica confianza baja o un vínculo entre dos contrapartes.'
+            : 'Los nodos se agrupan por región de origen. Una línea tenue indica confianza baja. La red omite las organizaciones sin vínculos documentados.',
+        })
       );
     }
     function edgeSample(tipo) {
@@ -860,6 +879,54 @@
       return { nodes, links: links.map((v) => ({ v, source: v.a, target: v.b })), aislados };
     }
 
+    const focal = () => state.redModo === 'focal' && !!state.org && !!ORG[state.org];
+    const visible = (v) => state.edges[v.tipo] && (state.ext || !(EXT[v.a] || EXT[v.b]));
+
+    // Red focal: la organización seleccionada al centro y sus contrapartes directas en círculo.
+    function datosFocal() {
+      const f = state.org;
+      const directos = (VINC_DE[f] || []).filter(visible);
+      const ids = new Set([f]);
+      directos.forEach((v) => {
+        ids.add(v.a);
+        ids.add(v.b);
+      });
+      const links = A.vinculos.filter((v) => visible(v) && ids.has(v.a) && ids.has(v.b));
+      const grado = {};
+      links.forEach((v) => {
+        grado[v.a] = (grado[v.a] || 0) + 1;
+        grado[v.b] = (grado[v.b] || 0) + 1;
+      });
+      const ordenTipo = Object.fromEntries(T.vinculos.map((t, i) => [t.id, i]));
+      const tipoDe = {};
+      directos.forEach((v) => {
+        const o = v.a === f ? v.b : v.a;
+        if (tipoDe[o] === undefined || ordenTipo[v.tipo] < tipoDe[o]) tipoDe[o] = ordenTipo[v.tipo];
+      });
+      const vecinos = Array.from(ids)
+        .filter((id) => id !== f)
+        .sort((a, b) => tipoDe[a] - tipoDe[b] || nodeName(a).localeCompare(nodeName(b), 'es'));
+      const R = Math.max(180, (vecinos.length * 56) / (2 * Math.PI));
+      const mk = (id) => {
+        const o = ORG[id];
+        return { id, ext: !o, fam: o ? o.familia : 'ext', r: o ? 7 + Math.sqrt(o.presencia.length) * 2.2 : 6, label: nodeShort(id), grado: grado[id] || 0 };
+      };
+      const centro = Object.assign(mk(f), { x: 0, y: 0, r: Math.max(14, mk(f).r) });
+      const nodes = [centro].concat(
+        vecinos.map((id, i) => {
+          const ang = -Math.PI / 2 + (2 * Math.PI * i) / Math.max(1, vecinos.length);
+          return Object.assign(mk(id), { x: Math.cos(ang) * R, y: Math.sin(ang) * R, izq: Math.cos(ang) < -0.01, ang: (ang * 180) / Math.PI });
+        })
+      );
+      const N = Object.fromEntries(nodes.map((n) => [n.id, n]));
+      return {
+        nodes,
+        links: links.map((v) => ({ v, source: N[v.a], target: N[v.b], sec: v.a !== f && v.b !== f })),
+        aislados: [],
+        R,
+      };
+    }
+
     function curva(l) {
       const s = l.source;
       const t = l.target;
@@ -882,12 +949,28 @@
     }
 
     function render() {
+      const esFocal = focal();
+      $$('#net-modo button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modo === (esFocal || (state.redModo === 'focal' && !state.org) ? 'focal' : 'completa'))));
+      const so = state.org && ORG[state.org];
+      $('#net-title').textContent = esFocal ? `Red focal: ${so.nombre}` : 'Red de vínculos';
+      fill($('#net-help'),
+        esFocal
+          ? `La red muestra a ${so.corto} al centro y a sus contrapartes directas. Seleccione un nodo para centrar la red en esa organización. La red focal no aplica los filtros de familia ni de delito.`
+          : state.redModo === 'focal'
+            ? [h('span', { class: 'net-help-b', text: 'Seleccione una organización ' }), 'en el buscador, en el mapa o en esta red para ver su red focal. Mientras tanto, la vista muestra la red completa.']
+            : 'La red completa muestra los vínculos de alianza, suministro, lavado, rivalidad y escisión entre todas las organizaciones que cumplen los filtros. Pase el cursor sobre un nodo para resaltar sus vínculos.'
+      );
       legend();
-      const { nodes, links, aislados } = datos();
+      const { nodes, links, aislados } = esFocal ? datosFocal() : datos();
+      const clave = esFocal ? state.org : 'completa';
+      if (clave !== ultimaClave) {
+        ultimaClave = clave;
+        svg.call(zoom.transform, d3.zoomIdentity);
+      }
       // Curvatura para pares con varios vínculos
       const pares = {};
       links.forEach((l) => {
-        const k = [l.source, l.target].sort().join('|');
+        const k = [l.source.id || l.source, l.target.id || l.target].sort().join('|');
         (pares[k] = pares[k] || []).push(l);
       });
       Object.values(pares).forEach((arr) =>
@@ -899,6 +982,8 @@
       const caja = svg.node().getBoundingClientRect();
       escala = Math.max(0.55, Math.min(1, (caja.width || 1200) / 1300, (caja.height || 800) / 950));
       if (sim) sim.stop();
+      sim = null;
+      if (!esFocal) {
       sim = d3
         .forceSimulation(nodes)
         .force('link', d3.forceLink(links).id((d) => d.id).distance((l) => (l.v.tipo === 'escision' ? 70 : 120)).strength(0.12))
@@ -911,18 +996,19 @@
       if (!fresh) sim.alpha(0.2);
       for (let i = 0; i < (fresh ? 420 : 120); i++) sim.tick();
       nodes.forEach((n) => (pos[n.id] = { x: n.x, y: n.y }));
+      }
 
       // Encuadre: escala 1 si el contenido cabe; si no, reducir hasta que quepa.
       const xs = nodes.map((n) => n.x);
       const ys = nodes.map((n) => n.y);
-      const x0 = Math.min(...xs, 0) - 40;
-      const x1 = Math.max(...xs, 0) + 130;
-      const y0 = Math.min(...ys, 0) - 30;
-      const y1 = Math.max(...ys, 0) + 30;
+      const x0 = Math.min(...xs, 0) - (esFocal ? 150 : 40);
+      const x1 = Math.max(...xs, 0) + (esFocal ? 150 : 130);
+      const y0 = Math.min(...ys, 0) - (esFocal ? 130 : 30);
+      const y1 = Math.max(...ys, 0) + (esFocal ? 130 : 30);
       const box = svg.node().getBoundingClientRect();
       const W = box.width || 900;
       const Hh = box.height || 600;
-      const s = Math.min(1, W / (x1 - x0), Hh / (y1 - y0));
+      const s = Math.min(esFocal ? 1.35 : 1, W / (x1 - x0), Hh / (y1 - y0));
       const cx = (x0 + x1) / 2;
       const cy = (y0 + y1) / 2;
       svg.attr('viewBox', `${cx - W / (2 * s)} ${cy - Hh / (2 * s)} ${W / s} ${Hh / s}`);
@@ -938,7 +1024,7 @@
         .selectAll('path')
         .data(links, (l) => l.v.i)
         .join('path')
-        .attr('class', (l) => `edge edge--${l.v.tipo}${l.v.confianza === 'baja' ? ' edge--baja' : ''}`)
+        .attr('class', (l) => `edge edge--${l.v.tipo}${l.v.confianza === 'baja' ? ' edge--baja' : ''}${l.sec ? ' edge--sec' : ''}`)
         .attr('marker-end', (l) => (l.v.dir ? 'url(#arrow)' : null))
         .attr('d', curva);
       const hits = gH
@@ -959,7 +1045,7 @@
           g.append('circle').attr('class', 'hit');
           return g;
         })
-        .attr('class', (d) => `node node--${d.fam}${d.id === focus ? ' is-focus' : ''}`)
+        .attr('class', (d) => `node node--${d.fam}${d.id === focus ? ' is-focus' : ''}${d.izq ? ' lbl-izq' : ''}`)
         .attr('tabindex', 0)
         .attr('role', 'button')
         .attr('aria-label', (d) => `${nodeName(d.id)}: ${pl(d.grado, 'vínculo visible', 'vínculos visibles')}`)
@@ -980,8 +1066,9 @@
         .attr('transform', 'rotate(45)');
       node
         .append('text')
-        .attr('x', (d) => d.r + 5)
+        .attr('x', (d) => (d.izq ? -(d.r + 5) : d.r + 5))
         .attr('dy', '0.35em')
+        .attr('transform', (d) => (d.ang == null ? null : `rotate(${d.izq ? d.ang + 180 : d.ang})`))
         .text((d) => d.label);
 
       const near = (id) => {
@@ -998,7 +1085,7 @@
         node.classed('is-near', (d) => set.has(d.id));
         edges.classed('is-near', (l) => l.source.id === centerId || l.target.id === centerId);
       };
-      const reposo = () => (focus ? dim(vecinos, focus) : dim(null));
+      const reposo = () => (focus && !esFocal ? dim(vecinos, focus) : dim(null));
       reposo();
 
       node
@@ -1039,22 +1126,30 @@
         d3
           .drag()
           .on('start', (ev, d) => {
+            if (!sim) return;
             sim.alphaTarget(0.15).restart();
             d.fx = d.x;
             d.fy = d.y;
           })
           .on('drag', (ev, d) => {
+            if (!sim) {
+              d.x = ev.x;
+              d.y = ev.y;
+              ticked();
+              return;
+            }
             d.fx = ev.x;
             d.fy = ev.y;
           })
           .on('end', (ev, d) => {
+            if (!sim) return;
             sim.alphaTarget(0);
             d.fx = null;
             d.fy = null;
             pos[d.id] = { x: d.x, y: d.y };
           })
       );
-      sim.on('tick', ticked);
+      if (sim) sim.on('tick', ticked);
 
       // Tabla equivalente
       const tabla = $('#net-table');
@@ -1062,7 +1157,7 @@
         .map((l) => l.v)
         .sort((a, b) => nodeName(a.a).localeCompare(nodeName(b.a), 'es') || a.tipo.localeCompare(b.tipo));
       $('#net-count').textContent =
-        `Con los filtros actuales, la tabla muestra ${pl(filas.length, 'vínculo', 'vínculos')}.` +
+        `${pl(filas.length, 'vínculo', 'vínculos')}.` +
         (aislados.length
           ? ` La red omite ${pl(aislados.length, 'organización', 'organizaciones')} sin vínculos documentados: ${aislados.map(nodeName).sort((a, b) => a.localeCompare(b, 'es')).join(', ')}.`
           : '');
@@ -1306,7 +1401,7 @@
     function render() {
       if (hecho) return;
       hecho = true;
-      const m = $('#metodo');
+      const m = $('#metodo-texto');
       fill(m, 
         h('h2', { text: 'Alcance' }),
         h('p', {
@@ -1333,7 +1428,7 @@
           text: `Las otras ${N_REG} organizaciones son fichas del registro nacional. Esas fichas parten del informe de la Fiscalía. Su presencia en Chile tiene nivel operativo y confianza alta, porque la fuente es oficial. En diciembre de 2026, el atlas las completó con fuentes del país de origen y con prensa chilena. Para Los Loyalty y Confederación no encontró fuentes abiertas fuera del informe.`,
         }),
         h('p', {
-          text: 'El filtro «Registro nacional» permite excluir estas fichas. Sin esa exclusión, el mapa y la matriz pueden sobrerrepresentar a Chile frente a países sin un registro equivalente. Al abrir Chile en el mapa o en la matriz, el panel «Contexto nacional» resume las cifras y las rutas del informe.',
+          text: 'El filtro «Incluir fichas del registro nacional» permite excluir estas fichas. Sin esa exclusión, el mapa y la matriz pueden sobrerrepresentar a Chile frente a países sin un registro equivalente. Al abrir Chile en el mapa o en la matriz, el panel «Contexto nacional» resume las cifras y las rutas del informe.',
         }),
         h('p', {
           text: 'El atlas asigna el tipo de estas organizaciones según el modelo de la Fiscalía. Las organizaciones de control territorial y de renta predatoria son bandas criminales. Las de infraestructura y de plataforma son redes criminales.',
@@ -1410,41 +1505,111 @@
     const body = $('#drawer-body');
     const crumb = $('#drawer-crumb');
     const back = $('#drawer-back');
+    const grow = $('#drawer-grow');
     const pila = [];
     let actual = null;
     let previo = null;
-    $('#drawer-close').addEventListener('click', close);
+    body.setAttribute('tabindex', '-1');
+    $('#drawer-close').addEventListener('click', () => close(true));
     back.addEventListener('click', () => {
       const p = pila.pop();
       if (p) show(p, false);
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !el.hidden) close();
+    grow.addEventListener('click', () => {
+      const full = !el.classList.contains('is-full');
+      el.classList.toggle('is-full', full);
+      grow.setAttribute('aria-expanded', String(full));
+      grow.setAttribute('aria-label', full ? 'Reducir la ficha' : 'Ampliar la ficha');
     });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && actual && !document.body.classList.contains('filtros-abiertos') && !(e.target.closest && e.target.closest('#search'))) close(true);
+    });
+    const angosto = () => window.matchMedia('(max-width: 860px)').matches;
+
     function open(item) {
-      if (el.hidden) {
+      if (!actual) {
         previo = document.activeElement;
         pila.length = 0;
-      } else if (actual) pila.push(actual);
+      } else if (!(actual.kind === item.kind && actual.id === item.id && actual.delito === item.delito)) pila.push(actual);
       show(item, true);
     }
+    // Una ficha de organización también la selecciona: el mapa, la red y la matriz se centran en ella.
     function show(item, foco) {
       actual = item;
       tip.hide();
-      el.hidden = false;
+      const orgPrevia = state.org;
+      if (item.kind === 'org') state.org = item.id;
+      el.classList.remove('is-inicio');
+      el.classList.add('is-open');
+      document.body.classList.add('ficha-abierta');
       back.hidden = !pila.length;
+      pintar();
       body.scrollTop = 0;
+      escribirHash();
+      if (state.org !== orgPrevia) update();
+      if (angosto()) relayout();
+      if (angosto() && foco && (state.view === 'mapa' || state.view === 'red')) {
+        const v = $(`#view-${state.view} .panel`);
+        const y = v.getBoundingClientRect().top + window.scrollY - 6;
+        if (Math.abs(window.scrollY - y) > 40) window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+      if (foco && angosto()) $('#drawer-close').focus({ preventScroll: true });
+      else if (foco) body.focus({ preventScroll: true });
+    }
+    function pintar() {
+      const item = actual;
+      if (!item) return renderInicio();
       if (item.kind === 'org') renderOrg(ORG[item.id]);
       else if (item.kind === 'pais') renderPais(item.id);
       else if (item.kind === 'celda') renderPais(item.id, item.delito);
       else if (item.kind === 'ext') renderExt(EXT[item.id]);
-      if (foco) $('#drawer-close').focus();
     }
-    function close() {
-      el.hidden = true;
+    function close(devolverFoco) {
+      const habiaOrg = !!state.org;
       actual = null;
       pila.length = 0;
-      if (previo && document.contains(previo)) previo.focus();
+      state.org = '';
+      el.classList.remove('is-open', 'is-full');
+      grow.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('ficha-abierta');
+      back.hidden = true;
+      escribirHash();
+      if (habiaOrg) update();
+      else renderInicio();
+      if (angosto()) relayout();
+      if (devolverFoco && previo && document.contains(previo)) previo.focus({ preventScroll: true });
+    }
+    // Las fichas de país y el resumen dependen de los filtros: se vuelven a pintar al cambiar estos.
+    function refresh() {
+      if (!actual || actual.kind === 'pais' || actual.kind === 'celda') {
+        const y = body.scrollTop;
+        pintar();
+        body.scrollTop = y;
+      }
+    }
+
+    function renderInicio() {
+      el.classList.add('is-inicio');
+      crumb.textContent = 'Resumen';
+      const paisesSet = new Set();
+      A.orgs.forEach((o) => o.presencia.forEach((p) => paisesSet.add(p.pais)));
+      const rk = rankingPaises((a3) => open({ kind: 'pais', id: a3 }));
+      const filtrado = state.familia !== 'todas' || state.delito || !state.registro;
+      fill(body,
+        h('h2', { id: 'drawer-title', text: 'Panorama regional' }),
+        h('p', { class: 'inicio__lede', text: 'El atlas describe las principales organizaciones criminales vigentes de América Latina. Busque una organización o un país arriba, o seleccione un país en el mapa.' }),
+        h('div', { class: 'inicio__cifras' },
+          [
+            [A.orgs.length, 'organizaciones'],
+            [paisesSet.size, 'países'],
+            [A.vinculos.length, 'vínculos'],
+            [Object.keys(A.fuentes).length, 'fuentes'],
+          ].map(([v, t]) => h('div', null, h('b', { text: String(v) }), h('span', { text: t })))
+        ),
+        h('h3', { text: 'Países por número de organizaciones' }),
+        h('p', { class: 'side__sub', style: 'padding:0 0 6px', text: `${pl(rk.n, 'país', 'países')} con presencia documentada${filtrado ? ' según los filtros' : ''}.` }),
+        rk.lista
+      );
     }
 
     function renderOrg(o) {
@@ -1472,7 +1637,7 @@
               'div',
               { class: 'note-box note-box--reg', style: 'margin-top:12px' },
               h('b', { text: 'Ficha del registro nacional. ' }),
-              `La ficha parte del registro oficial de ${pais(o.registro_nacional)}. Las fuentes sobre la organización fuera de ese registro son escasas. Para excluir estas fichas, desmarque el filtro «Registro nacional».`
+              `La ficha parte del registro oficial de ${pais(o.registro_nacional)}. Las fuentes sobre la organización fuera de ese registro son escasas. Para excluir estas fichas, desmarque el filtro «Incluir fichas del registro nacional».`
             )
           : null,
         h(
@@ -1597,6 +1762,14 @@
         h('div', { class: 'card__type', text: reg ? reg.nombre : '' }),
         h('h2', { id: 'drawer-title', text: pais(a3) }),
         h('p', { style: 'color:var(--ink-2)' }, h('b', { text: String(filas.length) }), filas.length === 1 ? ' organización del atlas tiene presencia documentada en el país' : ' organizaciones del atlas tienen presencia documentada en el país', filtro.length ? ` (filtro: ${filtro.join(' · ')})` : '', '.'),
+        (() => {
+          const nReg = filas.filter(({ o }) => o.registro_nacional).length;
+          return nReg
+            ? h('div', { class: 'note-box note-box--reg', style: 'margin:8px 0' },
+                h('b', { text: `${nReg} de ${filas.length} ` }),
+                `${nReg === 1 ? 'ficha proviene' : 'fichas provienen'} del registro nacional. Las fuentes sobre esas organizaciones fuera del registro son escasas. Para excluirlas, desmarque el filtro «Incluir fichas del registro nacional».`)
+            : null;
+        })(),
         filtro.length && !delito
           ? h('button', {
               class: 'btn',
@@ -1744,31 +1917,170 @@
         c.list()
       );
     }
-    return { open, close };
+    return { open, close, refresh, actual: () => actual };
+  })();
+
+  /* ================= BUSCADOR ================= */
+  // Busca países, organizaciones (nombre, nombre corto y alias) y actores fuera del catálogo.
+  const Buscador = (function () {
+    const input = $('#buscar');
+    const lista = $('#buscar-lista');
+    const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const nPais = {};
+    A.orgs.forEach((o) => o.presencia.forEach((p) => (nPais[p.pais] = (nPais[p.pais] || 0) + 1)));
+    const indice = [];
+    A.orgs.forEach((o) =>
+      indice.push({
+        kind: 'org',
+        id: o.id,
+        nombre: o.nombre,
+        fam: o.familia,
+        sub: `${TIPO[o.tipo].nombre} · ${pais(o.pais_origen)}${o.registro_nacional ? ' · registro nacional' : ''}`,
+        claves: [o.nombre, o.corto].concat(o.alias || []),
+      })
+    );
+    Object.keys(nPais).forEach((a3) =>
+      indice.push({ kind: 'pais', id: a3, nombre: pais(a3), sub: `País · ${pl(nPais[a3], 'organización', 'organizaciones')}`, claves: [pais(a3), a3] })
+    );
+    A.externos.forEach((e) =>
+      indice.push({ kind: 'ext', id: e.id, nombre: e.nombre, sub: `Actor fuera del catálogo · ${pais(e.pais)}`, claves: [e.nombre, e.corto] })
+    );
+    indice.forEach((x) => (x.n = x.claves.map(norm)));
+    let res = [];
+    let act = -1;
+
+    function buscar(q) {
+      const t = norm(q.trim());
+      if (!t) return [];
+      const out = [];
+      indice.forEach((x) => {
+        let mejor = 9;
+        let via = null;
+        x.n.forEach((k, i) => {
+          const pos = k.indexOf(t);
+          if (pos < 0) return;
+          const r = (pos === 0 ? 0 : k.includes(' ' + t) ? 1 : 2) + (i > 1 ? 1 : 0);
+          if (r < mejor) {
+            mejor = r;
+            via = i > 1 && x.kind === 'org' ? x.claves[i] : null;
+          }
+        });
+        if (mejor < 9) out.push({ x, r: mejor + (x.kind === 'ext' ? 0.5 : 0), via });
+      });
+      out.sort((a, b) => a.r - b.r || a.x.nombre.localeCompare(b.x.nombre, 'es'));
+      return out.slice(0, 9);
+    }
+    function pintar() {
+      const abierto = !!input.value.trim();
+      lista.hidden = !abierto;
+      input.setAttribute('aria-expanded', String(abierto));
+      if (!abierto) return;
+      if (!res.length) {
+        fill(lista, h('li', { class: 'r-vacio', role: 'option', 'aria-disabled': 'true', text: 'Sin resultados. Pruebe con otro nombre o alias.' }));
+        input.removeAttribute('aria-activedescendant');
+        return;
+      }
+      fill(lista,
+        res.map(({ x, via }, i) =>
+          h(
+            'li',
+            {
+              id: `r-${i}`,
+              role: 'option',
+              'aria-selected': String(i === act),
+              onpointerdown: (e) => e.preventDefault(),
+              onclick: () => elegir(i),
+            },
+            h('span', { class: 'r-ico', 'aria-hidden': 'true' },
+              x.kind === 'org' ? h('span', { class: `dot dot--${x.fam}` }) : x.kind === 'ext' ? h('span', { class: 'dot dot--ext' }) : h('span', { class: 'r-ico--pais' })
+            ),
+            h('span', { class: 'r-nom', text: x.nombre }),
+            h('span', { class: 'r-sub', text: via ? `${x.sub} · alias: ${via}` : x.sub })
+          )
+        )
+      );
+      if (act >= 0) {
+        input.setAttribute('aria-activedescendant', `r-${act}`);
+        const li = $(`#r-${act}`);
+        if (li) li.scrollIntoView({ block: 'nearest' });
+      } else input.removeAttribute('aria-activedescendant');
+    }
+    function elegir(i) {
+      const r = res[i];
+      if (!r) return;
+      input.value = '';
+      res = [];
+      act = -1;
+      pintar();
+      input.blur();
+      Drawer.open({ kind: r.x.kind, id: r.x.id });
+      if (state.view === 'metodo') setView('mapa');
+    }
+    input.addEventListener('input', () => {
+      res = buscar(input.value);
+      act = res.length ? 0 : -1;
+      pintar();
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (!res.length) return;
+        e.preventDefault();
+        act = (act + (e.key === 'ArrowDown' ? 1 : res.length - 1)) % res.length;
+        pintar();
+      } else if (e.key === 'Enter') {
+        if (act >= 0) {
+          e.preventDefault();
+          elegir(act);
+        }
+      } else if (e.key === 'Escape') {
+        input.value = '';
+        res = [];
+        pintar();
+      }
+    });
+    input.addEventListener('blur', () => {
+      setTimeout(() => {
+        lista.hidden = true;
+        input.setAttribute('aria-expanded', 'false');
+      }, 120);
+    });
+    input.addEventListener('focus', () => {
+      if (input.value.trim()) pintar();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) {
+        e.preventDefault();
+        input.focus();
+      }
+    });
+    return {};
   })();
 
   function focoEn(id, vista) {
-    state.org = id;
-    syncFilters();
-    Drawer.close();
+    if (state.org !== id) Drawer.open({ kind: 'org', id });
     setView(vista);
+    if (window.matchMedia('(max-width: 860px)').matches) {
+      $('#drawer').classList.remove('is-full');
+      $(`#view-${vista}`).scrollIntoView({ block: 'start' });
+    }
   }
 
   /* ---------------- Arranque ---------------- */
   function fromHash() {
-    const t = (location.hash || '').slice(1);
-    if (VIEWS.includes(t)) return setView(t, false);
-    if (t.startsWith('o.') && ORG[t.slice(2)]) {
-      setView('fichas', false);
-      Drawer.open({ kind: 'org', id: t.slice(2) });
-      return;
+    const t = decodeURIComponent((location.hash || '').slice(1));
+    let [v, item] = t.split('/');
+    if (!item && /^[opx]\./.test(v || '')) {
+      item = v;
+      v = '';
     }
-    if (t.startsWith('p.') && A.paises[t.slice(2)]) {
-      setView('mapa', false);
-      Drawer.open({ kind: 'pais', id: t.slice(2) });
-      return;
+    if (!VIEWS.includes(v)) v = 'mapa';
+    setView(v, false);
+    if (item) {
+      const id = item.slice(2);
+      if (item[0] === 'o' && ORG[id]) Drawer.open({ kind: 'org', id });
+      else if (item[0] === 'p' && A.paises[id]) Drawer.open({ kind: 'pais', id });
+      else if (item[0] === 'x' && EXT[id]) Drawer.open({ kind: 'ext', id });
     }
-    setView('mapa', false);
   }
 
   initHeader();
@@ -1776,8 +2088,6 @@
   initTabs();
   syncFilters();
   fromHash();
-  window.addEventListener('hashchange', () => {
-    const t = (location.hash || '').slice(1);
-    if (VIEWS.includes(t) && t !== state.view) setView(t, false);
-  });
+  Drawer.refresh();
+  window.addEventListener('hashchange', fromHash);
 })();

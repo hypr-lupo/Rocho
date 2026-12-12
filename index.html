@@ -15,51 +15,62 @@
 </head>
 <body>
 <!--CUERPO-->
-<header class="masthead">
-  <div class="masthead__id">
-    <p class="eyebrow">Crimen organizado · fecha de corte <time id="corte" datetime="">…</time></p>
-    <h1>Atlas Criminal de América Latina</h1>
-    <p class="lede" id="lede">El atlas describe las principales organizaciones criminales vigentes de América Latina: su presencia territorial, los delitos que ejecutan en cada país y sus vínculos internacionales. El atlas cita las fuentes de sus datos.</p>
-  </div>
-  <dl class="tally" id="tally"></dl>
-  <div class="masthead__tools">
-    <button class="btn" id="theme" type="button" aria-label="Cambiar tema">Tema: sistema</button>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="topbar">
+  <div class="topbar__inner">
+    <div class="brand">
+      <h1>Atlas Criminal de América Latina</h1>
+      <p class="eyebrow">Fuentes abiertas · corte <time id="corte" datetime="">…</time></p>
+    </div>
+    <nav class="views seg" aria-label="Vistas">
+      <button class="tab" type="button" data-view="mapa">Mapa</button>
+      <button class="tab" type="button" data-view="red">Red</button>
+      <button class="tab" type="button" data-view="matriz">Matriz</button>
+    </nav>
+    <div class="search" id="search">
+      <label class="sr-only" for="buscar">Buscar país u organización</label>
+      <input id="buscar" type="search" placeholder="Buscar país, organización o alias" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="buscar-lista">
+      <ul class="search__list" id="buscar-lista" role="listbox" aria-label="Resultados" hidden></ul>
+    </div>
+    <div class="topbar__links">
+      <button class="linkview" type="button" data-view="fichas">Organizaciones</button>
+      <button class="linkview" type="button" data-view="metodo">Método y fuentes</button>
+      <button class="btn btn--icon" id="theme" type="button">Tema</button>
+    </div>
+    <button class="btn btn--filtros" id="abrir-filtros" type="button" aria-controls="filtros" aria-expanded="false">Filtros<span class="badge" id="n-filtros" hidden></span></button>
   </div>
 </header>
 
-<div class="bar">
-  <div class="bar__inner">
-    <nav class="tabs" role="tablist" aria-label="Vistas">
-      <button class="tab" role="tab" id="tab-mapa" aria-controls="view-mapa" data-view="mapa" type="button">Mapa de presencia</button>
-      <button class="tab" role="tab" id="tab-red" aria-controls="view-red" data-view="red" type="button">Red de vínculos</button>
-      <button class="tab" role="tab" id="tab-matriz" aria-controls="view-matriz" data-view="matriz" type="button">Delitos × territorio</button>
-      <button class="tab" role="tab" id="tab-fichas" aria-controls="view-fichas" data-view="fichas" type="button">Organizaciones</button>
-      <button class="tab" role="tab" id="tab-metodo" aria-controls="view-metodo" data-view="metodo" type="button">Método y fuentes</button>
-    </nav>
-    <div class="filters" role="group" aria-label="Filtros">
-      <div class="seg" id="f-familia" role="group" aria-label="Familia de organización"></div>
-      <label class="field" for="f-delito">Delito
+<div class="app" id="app">
+  <aside class="filtros" id="filtros" aria-label="Filtros">
+    <div class="filtros__head">
+      <h2>Filtros</h2>
+      <button class="btn" id="cerrar-filtros" type="button">Listo</button>
+    </div>
+    <div class="filtros__body">
+      <div class="sel" id="sel" hidden></div>
+      <fieldset class="grupo">
+        <legend>Familia</legend>
+        <div class="chips-fam" id="f-familia"></div>
+      </fieldset>
+      <label class="grupo" for="f-delito"><span class="grupo__t">Delito</span>
         <select id="f-delito"></select>
       </label>
-      <label class="field" for="f-org">Organización
-        <select id="f-org"></select>
-      </label>
       <label class="check" for="f-registro" title="Incluye las fichas que parten del registro oficial de un país (hoy, la lista de la Fiscalía de Chile).">
-        <input type="checkbox" id="f-registro" checked> Registro nacional
+        <input type="checkbox" id="f-registro" checked> Incluir fichas del registro nacional
       </label>
+      <p class="filtros__status" id="f-status" aria-live="polite"></p>
       <button class="btn btn--quiet" id="f-limpiar" type="button" hidden>Quitar filtros</button>
-      <span class="filters__status" id="f-status" aria-live="polite"></span>
+      <div class="filtros__extra" id="filtros-extra"></div>
     </div>
-  </div>
-</div>
+  </aside>
 
-<main id="main">
-  <section class="view" id="view-mapa" role="tabpanel" aria-labelledby="tab-mapa">
-    <div class="view__head">
-      <h2 id="map-title">Organizaciones con presencia documentada, por país</h2>
-      <p id="map-help">Seleccione un país para ver qué organizaciones operan allí, en qué zonas y con qué delitos. Para ver el alcance de una organización, selecciónela en el filtro «Organización».</p>
-    </div>
-    <div class="map-layout">
+  <main id="main" tabindex="-1">
+    <section class="view" id="view-mapa" aria-labelledby="map-title">
+      <div class="view__head">
+        <h2 id="map-title">Organizaciones con presencia documentada, por país</h2>
+      </div>
       <div class="panel map-wrap">
         <svg class="map-svg" id="map" role="img" aria-labelledby="map-title"></svg>
         <div class="map-controls">
@@ -72,92 +83,90 @@
           <button class="btn" type="button" id="zoom-in" aria-label="Acercar">+</button>
           <button class="btn" type="button" id="zoom-out" aria-label="Alejar">−</button>
         </div>
-        <div class="legend" id="map-legend"></div>
       </div>
-      <aside class="panel side" id="map-side" aria-label="Detalle del mapa"></aside>
-    </div>
-  </section>
+      <div class="legend" id="map-legend"></div>
+    </section>
 
-  <section class="view" id="view-red" role="tabpanel" aria-labelledby="tab-red" hidden>
-    <div class="view__head">
-      <h2>Red de vínculos</h2>
-      <p>La red muestra los vínculos vigentes de alianza, suministro, lavado, rivalidad y escisión. Cada nodo es una organización del atlas o un actor fuera del catálogo. Un actor fuera del catálogo puede tener su base en América Latina o en otra región. Pase el cursor sobre un nodo para resaltar sus vínculos. Seleccione un nodo para abrir su ficha. Arrastre un nodo para cambiar su posición.</p>
-    </div>
-    <div class="panel net-wrap">
+    <section class="view" id="view-red" aria-labelledby="net-title" hidden>
+      <div class="view__head">
+        <h2 id="net-title">Red de vínculos</h2>
+        <div class="seg" role="group" aria-label="Alcance de la red" id="net-modo">
+          <button type="button" data-modo="focal" aria-pressed="true">Red focal</button>
+          <button type="button" data-modo="completa" aria-pressed="false">Red completa</button>
+        </div>
+      </div>
+      <p class="view__help" id="net-help"></p>
+      <div class="panel net-wrap">
+        <svg class="net-svg" id="net" role="img" aria-labelledby="net-title"></svg>
+      </div>
       <div class="legend" id="net-legend"></div>
-      <svg class="net-svg" id="net" role="img" aria-label="Grafo de vínculos entre organizaciones"></svg>
-    </div>
-    <div class="panel" style="margin-top:16px">
-      <div class="view__head" style="padding:12px 14px 0">
-        <h2 style="font-size:var(--fs-l)">Vínculos visibles</h2>
-        <p id="net-count"></p>
-      </div>
-      <div class="table-scroll"><table class="links-table" id="net-table"></table></div>
-    </div>
-  </section>
+      <details class="panel plegable">
+        <summary><span>Tabla de vínculos visibles</span> <span class="plegable__n" id="net-count"></span></summary>
+        <div class="table-scroll"><table class="links-table" id="net-table"></table></div>
+      </details>
+    </section>
 
-  <section class="view" id="view-matriz" role="tabpanel" aria-labelledby="tab-matriz" hidden>
-    <div class="view__head">
-      <h2>Delitos × territorio</h2>
-      <p>Cada fila es un país y cada columna es un delito. La columna «Org.» da el total de organizaciones con presencia en el país. Cada celda indica cuántas organizaciones del atlas ejecutan ese delito en ese país, según las fuentes citadas. Seleccione una celda para ver esas organizaciones y las zonas donde operan. Para filtrar todas las vistas por un delito, seleccione su nombre arriba de la columna. Seleccione el nombre otra vez para quitar el filtro.</p>
-    </div>
-    <div class="cards-tools">
-      <div class="seg" role="group" aria-label="Orden de filas" id="m-sort">
-        <button type="button" data-sort="region" aria-pressed="true">Por región</button>
-        <button type="button" data-sort="total" aria-pressed="false">Por número de organizaciones</button>
+    <section class="view" id="view-matriz" aria-labelledby="mat-title" hidden>
+      <div class="view__head">
+        <h2 id="mat-title">Delitos por territorio</h2>
+        <div class="seg" role="group" aria-label="Orden de filas" id="m-sort">
+          <button type="button" data-sort="region" aria-pressed="true">Por región</button>
+          <button type="button" data-sort="total" aria-pressed="false">Por total</button>
+        </div>
       </div>
-      <div class="legend" id="m-legend" style="border:0;padding:0"></div>
-    </div>
-    <div class="panel table-scroll" style="padding:10px 12px">
-      <table class="matrix" id="matrix"></table>
-    </div>
-  </section>
+      <p class="view__help">Cada fila es un país y cada columna es un delito. Cada celda indica cuántas organizaciones ejecutan ese delito en ese país. Seleccione una celda para ver esas organizaciones. Seleccione el nombre de una columna para filtrar todas las vistas por ese delito.</p>
+      <div class="legend" id="m-legend"></div>
+      <div class="panel table-scroll matrix-wrap">
+        <table class="matrix" id="matrix"></table>
+      </div>
+    </section>
 
-  <section class="view" id="view-fichas" role="tabpanel" aria-labelledby="tab-fichas" hidden>
-    <div class="view__head">
-      <h2>Organizaciones</h2>
-      <p>Cada ficha describe una organización: origen, situación a la fecha de corte, liderazgo, designaciones oficiales, presencia, delitos, vínculos y fuentes. Seleccione una organización para abrir su ficha.</p>
-    </div>
-    <div class="cards-tools">
-      <label class="field" for="q">Buscar
-        <input id="q" type="search" placeholder="Nombre o alias" autocomplete="off">
-      </label>
-      <div class="seg" role="group" aria-label="Orden" id="c-sort">
-        <button type="button" data-sort="nombre" aria-pressed="true">A–Z</button>
-        <button type="button" data-sort="paises" aria-pressed="false">Más países</button>
-        <button type="button" data-sort="vinculos" aria-pressed="false">Más vínculos</button>
+    <section class="view" id="view-fichas" aria-labelledby="fichas-title" hidden>
+      <div class="view__head">
+        <h2 id="fichas-title">Organizaciones</h2>
+        <div class="seg" role="group" aria-label="Orden" id="c-sort">
+          <button type="button" data-sort="nombre" aria-pressed="true">A–Z</button>
+          <button type="button" data-sort="paises" aria-pressed="false">Más países</button>
+          <button type="button" data-sort="vinculos" aria-pressed="false">Más vínculos</button>
+        </div>
       </div>
-    </div>
-    <div class="cards" id="cards"></div>
-  </section>
+      <div class="cards-tools">
+        <label class="field" for="q">Filtrar la lista
+          <input id="q" type="search" placeholder="Nombre o alias" autocomplete="off">
+        </label>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
 
-  <section class="view" id="view-metodo" role="tabpanel" aria-labelledby="tab-metodo" hidden>
-    <div class="method-grid">
-      <div class="prose" id="metodo"></div>
-      <div>
-        <h2 style="font-family:var(--font-display);font-stretch:82%;font-size:var(--fs-xl);margin:0 0 8px">Fuentes consultadas</h2>
-        <p style="margin:0 0 12px;color:var(--ink-2);font-size:var(--fs-s)" id="biblio-sum"></p>
-        <div id="biblio"></div>
+    <section class="view" id="view-metodo" aria-label="Método y fuentes" hidden>
+      <dl class="tally" id="tally"></dl>
+      <div class="method-grid">
+        <div class="prose" id="metodo-texto"></div>
+        <div>
+          <h2 class="biblio-t">Fuentes consultadas</h2>
+          <p class="biblio-sum" id="biblio-sum"></p>
+          <div id="biblio"></div>
+        </div>
       </div>
+    </section>
+  </main>
+
+  <aside class="detalle" id="drawer" aria-labelledby="drawer-title">
+    <div class="drawer__bar">
+      <button class="btn btn--icon" type="button" id="drawer-back" aria-label="Volver" hidden>←</button>
+      <span class="drawer__crumb" id="drawer-crumb"></span>
+      <button class="btn btn--icon drawer__grow" type="button" id="drawer-grow" aria-label="Ampliar la ficha" aria-expanded="false">⤢</button>
+      <button class="btn btn--icon" type="button" id="drawer-close" aria-label="Cerrar la ficha">✕</button>
     </div>
-  </section>
-</main>
+    <div class="drawer__body" id="drawer-body"></div>
+  </aside>
+</div>
+<div class="velo" id="velo" hidden></div>
 
 <footer class="site-foot">
   <p id="foot">Este atlas usa fuentes abiertas. La presencia y los vínculos reflejan lo que documentan las fuentes citadas a la fecha de corte. No equivalen a una imputación judicial.</p>
   <p class="firma">Leonardo Navarro - 2026</p>
 </footer>
-
-<aside class="drawer" id="drawer" role="dialog" aria-modal="false" aria-labelledby="drawer-title" hidden>
-  <div class="drawer__bar">
-    <span class="drawer__crumb" id="drawer-crumb"></span>
-    <div style="display:flex;gap:6px">
-      <button class="btn" type="button" id="drawer-back" hidden>Volver</button>
-      <button class="btn" type="button" id="drawer-close">Cerrar</button>
-    </div>
-  </div>
-  <div class="drawer__body" id="drawer-body"></div>
-</aside>
 <div class="tip" id="tip" role="tooltip" hidden></div>
 <!--/CUERPO-->
 
